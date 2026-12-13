@@ -2,6 +2,16 @@
 
 Định dạng theo [Keep a Changelog]. Ngày: YYYY-MM-DD.
 
+## [1.6.0] — 2026-12-13
+### Added
+- **Weight Converter** (tab mới): chuyển đổi 16 đơn vị khối lượng (Hệ mét, Hệ Anh/Mỹ kèm tách `st + lb`, Kim loại quý Troy & Vàng VN Lượng/Chỉ).
+  - Chọn độ chính xác (Đầy đủ / 2 / 4 / 6 số lẻ), bật/tắt công thức quy đổi, so sánh trực quan, hoán đổi đơn vị, copy từng ô, xuất CSV (UTF-8 BOM) và **chuyển đổi hàng loạt (Batch)**.
+- **QR Code Generator & Customizer** (tab mới): kết hợp tạo mã QR & tùy biến giao diện thuần client-side (`js/qr-engine.js` chuẩn ISO/IEC 18004, không cần CDN ngoài).
+  - 7 loại nội dung: URL, Văn bản, WiFi, Email, Điện thoại, SMS, vCard (hiển thị bộ đếm ký tự/bytes & phiên bản QR).
+  - Tùy chỉnh: 6 bảng màu nhanh, đơn sắc / Linear / Radial gradient, nền trong suốt, màu riêng góc định vị, hình dạng chấm & góc (Vuông / Bo góc / Tròn), chèn Logo (tự nâng ECC lên H), khung chữ (Caption Frame), cảnh báo độ tương phản thấp.
+  - Xuất **PNG** (256–2000 px), **SVG** vector và **Copy ảnh** vào clipboard.
+- Cập nhật `HDSD.md` và `docs.html`.
+
 ## [1.5.0] — 2026-12-13
 ### Added
 - **Diff Text** (tab mới): so sánh 2 đoạn văn bản thuần client-side bằng thuật toán Myers diff.

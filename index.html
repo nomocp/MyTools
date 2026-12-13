@@ -29,6 +29,8 @@
       <button class="tab" data-view="bmi"><span class="ic">⚖️</span> BMI</button>
       <button class="tab" data-view="counter"><span class="ic">🔤</span> Text Counter</button>
       <button class="tab" data-view="diff"><span class="ic">🔀</span> Diff Text</button>
+      <button class="tab" data-view="weight"><span class="ic">🏋️</span> Weight Converter</button>
+      <button class="tab" data-view="qr"><span class="ic">🔳</span> QR Code</button>
       <a class="tab docs-link" href="docs.html"><span class="ic">📖</span> Tài liệu</a>
     </nav>
   </aside>
@@ -345,10 +347,343 @@
     </div>
   </section>
 
-  <footer>MyTools · Âm Lịch · Lãi Kép · Trading Calculator · Percentage · BMI · Text Counter · Diff Text</footer>
+  <!-- ============ WEIGHT CONVERTER ============ -->
+  <section class="view" id="weight">
+    <div class="card">
+      <h2>Chuyển đổi khối lượng</h2>
+      <p class="sub">Quy đổi nhanh giữa 16 đơn vị: Hệ mét, Hệ Anh/Mỹ, Kim loại quý (Troy) &amp; Vàng Việt Nam (Lượng/Chỉ).</p>
+      <div class="wt-input-row">
+        <div class="field">
+          <label for="wt_val">Giá trị</label>
+          <input id="wt_val" type="number" step="any" value="75" placeholder="Nhập số...">
+        </div>
+        <div class="field">
+          <label for="wt_unit">Đơn vị nguồn</label>
+          <select id="wt_unit">
+            <optgroup label="Hệ mét (Metric)">
+              <option value="kg" selected>Kilogram (kg)</option>
+              <option value="g">Gram (g)</option>
+              <option value="mg">Milligram (mg)</option>
+              <option value="t">Tấn mét (t)</option>
+            </optgroup>
+            <optgroup label="Hệ Anh / Mỹ (Imperial)">
+              <option value="lb">Pound (lb)</option>
+              <option value="oz">Ounce (oz)</option>
+              <option value="st">Stone (st)</option>
+              <option value="short_ton">Tấn ngắn Mỹ (2,000 lb)</option>
+              <option value="long_ton">Tấn dài Anh (2,240 lb)</option>
+            </optgroup>
+            <optgroup label="Kim loại quý &amp; Vàng">
+              <option value="ozt">Troy Ounce (oz t)</option>
+              <option value="lbt">Troy Pound (lb t)</option>
+              <option value="dwt">Pennyweight (dwt)</option>
+              <option value="ct">Carat (ct)</option>
+              <option value="gr">Grain (gr)</option>
+              <option value="luong">Lượng / Cây vàng (37.5 g)</option>
+              <option value="chi">Chỉ vàng (3.75 g)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="field wt-swap-wrap">
+          <label>&nbsp;</label>
+          <button type="button" class="cbtn" id="wt_swap" title="Đổi sang đơn vị vừa dùng">⇄ Đổi sang lb</button>
+        </div>
+      </div>
+
+      <div class="wt-toolbar">
+        <div class="df-seg" role="group" aria-label="Số chữ số thập phân">
+          <button type="button" class="df-seg-btn wt-dec-btn active" data-dec="full">Đầy đủ</button>
+          <button type="button" class="df-seg-btn wt-dec-btn" data-dec="2">2 số lẻ</button>
+          <button type="button" class="df-seg-btn wt-dec-btn" data-dec="4">4 số lẻ</button>
+          <button type="button" class="df-seg-btn wt-dec-btn" data-dec="6">6 số lẻ</button>
+        </div>
+        <label class="df-opt"><input type="checkbox" id="wt_formula"> Hiện công thức</label>
+        <div class="df-actions">
+          <button type="button" class="cbtn" id="wt_csv">⬇ Tải CSV</button>
+          <button type="button" class="cbtn" id="wt_clear">✕ Xóa</button>
+        </div>
+      </div>
+
+      <div class="wt-compare" id="wt_compare"></div>
+    </div>
+
+    <div id="wt_results"></div>
+
+    <div class="card">
+      <h2>Chuyển đổi hàng loạt (Batch)</h2>
+      <p class="sub">Dán danh sách số (mỗi dòng 1 giá trị) để quy đổi cùng lúc và xuất CSV.</p>
+      <div class="grid" style="margin-bottom:14px">
+        <div class="field">
+          <label for="wt_b_from">Từ đơn vị</label>
+          <select id="wt_b_from"></select>
+        </div>
+        <div class="field">
+          <label for="wt_b_to">Sang đơn vị</label>
+          <select id="wt_b_to"></select>
+        </div>
+      </div>
+      <div class="df-inputs">
+        <div class="field">
+          <label for="wt_b_in">Danh sách đầu vào</label>
+          <textarea id="wt_b_in" class="df-textarea" style="min-height:130px" placeholder="Ví dụ:&#10;10&#10;25.5&#10;75&#10;100"></textarea>
+        </div>
+        <div class="field">
+          <label for="wt_b_out">Kết quả quy đổi</label>
+          <textarea id="wt_b_out" class="df-textarea" style="min-height:130px" readonly placeholder="Kết quả sẽ hiện ở đây..."></textarea>
+        </div>
+      </div>
+      <div class="df-toolbar">
+        <div class="df-actions" style="margin-left:0">
+          <button type="button" class="cbtn" id="wt_b_copy">📋 Copy kết quả</button>
+          <button type="button" class="cbtn" id="wt_b_csv">⬇ Tải CSV hàng loạt</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QR CODE GENERATOR & CUSTOMIZER ============ -->
+  <section class="view" id="qr">
+    <div class="qr-layout">
+      <div class="qr-left">
+        <div class="card">
+          <h2>Nội dung mã QR</h2>
+          <p class="sub">Chọn loại nội dung và nhập thông tin — mã QR cập nhật tức thì trên trình duyệt.</p>
+          <div class="qr-type-tabs" role="tablist">
+            <button type="button" class="qr-type-btn active" data-qtype="url">🔗 URL</button>
+            <button type="button" class="qr-type-btn" data-qtype="text">📝 Văn bản</button>
+            <button type="button" class="qr-type-btn" data-qtype="wifi">📶 WiFi</button>
+            <button type="button" class="qr-type-btn" data-qtype="email">✉️ Email</button>
+            <button type="button" class="qr-type-btn" data-qtype="phone">📞 Điện thoại</button>
+            <button type="button" class="qr-type-btn" data-qtype="sms">💬 SMS</button>
+            <button type="button" class="qr-type-btn" data-qtype="vcard">👤 vCard</button>
+          </div>
+
+          <!-- URL -->
+          <div class="qr-pane active" id="qr_pane_url">
+            <div class="field">
+              <label for="qr_url">Đường dẫn (URL)</label>
+              <input id="qr_url" type="url" value="https://example.com" placeholder="https://example.com">
+            </div>
+          </div>
+
+          <!-- Text -->
+          <div class="qr-pane" id="qr_pane_text">
+            <div class="field">
+              <label for="qr_text">Nội dung văn bản</label>
+              <textarea id="qr_text" class="df-textarea" style="min-height:110px;font-family:inherit" placeholder="Nhập văn bản bất kỳ (hỗ trợ tiếng Việt UTF-8)..."></textarea>
+            </div>
+          </div>
+
+          <!-- WiFi -->
+          <div class="qr-pane" id="qr_pane_wifi">
+            <div class="grid">
+              <div class="field"><label for="qr_wifi_ssid">Tên mạng (SSID)</label><input id="qr_wifi_ssid" type="text" placeholder="MyWiFi"></div>
+              <div class="field"><label for="qr_wifi_pass">Mật khẩu</label><input id="qr_wifi_pass" type="text" placeholder="••••••••"></div>
+              <div class="field"><label for="qr_wifi_enc">Bảo mật</label>
+                <select id="qr_wifi_enc">
+                  <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                  <option value="WEP">WEP</option>
+                  <option value="nopass">Không mật khẩu</option>
+                </select>
+              </div>
+            </div>
+            <label class="df-opt" style="margin-top:12px"><input type="checkbox" id="qr_wifi_hidden"> Mạng ẩn (Hidden SSID)</label>
+          </div>
+
+          <!-- Email -->
+          <div class="qr-pane" id="qr_pane_email">
+            <div class="grid">
+              <div class="field"><label for="qr_email_to">Người nhận</label><input id="qr_email_to" type="email" placeholder="hello@example.com"></div>
+              <div class="field"><label for="qr_email_sub">Tiêu đề</label><input id="qr_email_sub" type="text" placeholder="Chủ đề email"></div>
+            </div>
+            <div class="field" style="margin-top:12px">
+              <label for="qr_email_body">Nội dung</label>
+              <textarea id="qr_email_body" class="df-textarea" style="min-height:80px;font-family:inherit" placeholder="Nội dung email..."></textarea>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="qr-pane" id="qr_pane_phone">
+            <div class="field">
+              <label for="qr_phone">Số điện thoại</label>
+              <input id="qr_phone" type="tel" placeholder="+84901234567">
+            </div>
+          </div>
+
+          <!-- SMS -->
+          <div class="qr-pane" id="qr_pane_sms">
+            <div class="grid">
+              <div class="field"><label for="qr_sms_phone">Số điện thoại</label><input id="qr_sms_phone" type="tel" placeholder="+84901234567"></div>
+              <div class="field"><label for="qr_sms_msg">Tin nhắn</label><input id="qr_sms_msg" type="text" placeholder="Nội dung tin nhắn..."></div>
+            </div>
+          </div>
+
+          <!-- vCard -->
+          <div class="qr-pane" id="qr_pane_vcard">
+            <div class="grid">
+              <div class="field"><label for="qr_vc_name">Họ và tên</label><input id="qr_vc_name" type="text" placeholder="Nguyễn Văn A"></div>
+              <div class="field"><label for="qr_vc_phone">Số điện thoại</label><input id="qr_vc_phone" type="tel" placeholder="+84901234567"></div>
+              <div class="field"><label for="qr_vc_email">Email</label><input id="qr_vc_email" type="email" placeholder="a@example.com"></div>
+              <div class="field"><label for="qr_vc_org">Công ty / Tổ chức</label><input id="qr_vc_org" type="text" placeholder="MyTools"></div>
+              <div class="field"><label for="qr_vc_url">Website</label><input id="qr_vc_url" type="url" placeholder="https://example.com"></div>
+            </div>
+          </div>
+
+          <div class="qr-meta" id="qr_meta"></div>
+        </div>
+
+        <div class="card">
+          <h2>Tùy chỉnh giao diện (Customizer)</h2>
+          <p class="sub">Đổi màu sắc, gradient, kiểu chấm, góc định vị, chèn logo và khung kêu gọi quét.</p>
+
+          <div class="qr-section-lbl">Bảng màu nhanh</div>
+          <div class="qr-presets" id="qr_presets"></div>
+
+          <div class="qr-section-lbl">Màu sắc &amp; Gradient</div>
+          <div class="df-seg" style="margin-bottom:14px">
+            <button type="button" class="df-seg-btn qr-fill-btn active" data-fill="solid">Đơn sắc</button>
+            <button type="button" class="df-seg-btn qr-fill-btn" data-fill="linear">Linear Gradient</button>
+            <button type="button" class="df-seg-btn qr-fill-btn" data-fill="radial">Radial Gradient</button>
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label for="qr_fg1">Màu chính (Foreground)</label>
+              <div class="qr-color-row"><input id="qr_fg1" type="color" value="#0f172a"><input id="qr_fg1_hex" type="text" value="#0f172a" maxlength="7"></div>
+            </div>
+            <div class="field" id="qr_fg2_wrap" style="display:none">
+              <label for="qr_fg2">Màu thứ 2 (Gradient)</label>
+              <div class="qr-color-row"><input id="qr_fg2" type="color" value="#2563eb"><input id="qr_fg2_hex" type="text" value="#2563eb" maxlength="7"></div>
+            </div>
+            <div class="field">
+              <label for="qr_bg">Màu nền (Background)</label>
+              <div class="qr-color-row"><input id="qr_bg" type="color" value="#ffffff"><input id="qr_bg_hex" type="text" value="#ffffff" maxlength="7"></div>
+            </div>
+          </div>
+          <div class="field" id="qr_angle_wrap" style="display:none;margin-top:12px">
+            <label for="qr_grad_angle">Góc gradient: <b id="qr_angle_val">45°</b></label>
+            <input id="qr_grad_angle" type="range" min="0" max="360" value="45">
+          </div>
+          <div class="df-opts" style="margin-top:12px">
+            <label class="df-opt"><input type="checkbox" id="qr_transparent"> Nền trong suốt</label>
+            <label class="df-opt"><input type="checkbox" id="qr_eye_custom"> Màu riêng cho góc định vị</label>
+          </div>
+          <div class="field" id="qr_eye_color_wrap" style="display:none;margin-top:12px;max-width:240px">
+            <label for="qr_eye_color">Màu góc định vị (Eye)</label>
+            <div class="qr-color-row"><input id="qr_eye_color" type="color" value="#2563eb"><input id="qr_eye_color_hex" type="text" value="#2563eb" maxlength="7"></div>
+          </div>
+
+          <div class="qr-section-lbl">Hình dạng chấm &amp; góc định vị</div>
+          <div class="grid">
+            <div class="field">
+              <label for="qr_dot_style">Kiểu chấm dữ liệu</label>
+              <select id="qr_dot_style">
+                <option value="square" selected>Vuông (Square)</option>
+                <option value="rounded">Bo góc (Rounded)</option>
+                <option value="dots">Tròn (Dots)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qr_eye_frame">Khung góc (Eye Frame)</label>
+              <select id="qr_eye_frame">
+                <option value="square" selected>Vuông</option>
+                <option value="rounded">Bo góc</option>
+                <option value="dot">Tròn</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qr_eye_ball">Tâm góc (Eye Ball)</label>
+              <select id="qr_eye_ball">
+                <option value="square" selected>Vuông</option>
+                <option value="rounded">Bo góc</option>
+                <option value="dot">Tròn</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="qr-section-lbl">Chèn Logo ở giữa</div>
+          <div class="qr-logo-bar">
+            <label class="cbtn qr-upload-btn" for="qr_logo_file">📷 Chọn ảnh Logo</label>
+            <input id="qr_logo_file" type="file" accept="image/*" style="display:none">
+            <button type="button" class="cbtn" id="qr_logo_clear" style="display:none">✕ Xóa logo</button>
+            <span class="qr-logo-name" id="qr_logo_name">Chưa chọn logo</span>
+          </div>
+          <div class="grid" id="qr_logo_opts" style="display:none;margin-top:12px">
+            <div class="field">
+              <label for="qr_logo_size">Kích thước logo: <b id="qr_logo_size_val">22%</b></label>
+              <input id="qr_logo_size" type="range" min="12" max="34" value="22">
+            </div>
+            <div class="field" style="justify-content:flex-end">
+              <label class="df-opt"><input type="checkbox" id="qr_logo_bg" checked> Nền trắng sau logo</label>
+            </div>
+          </div>
+
+          <div class="qr-section-lbl">Khung chữ (Caption Frame)</div>
+          <label class="df-opt"><input type="checkbox" id="qr_frame_on"> Thêm khung chữ kêu gọi quét</label>
+          <div class="grid" id="qr_frame_opts" style="display:none;margin-top:12px">
+            <div class="field"><label for="qr_frame_text">Nội dung khung</label><input id="qr_frame_text" type="text" value="QUÉT TÔI" maxlength="32"></div>
+            <div class="field">
+              <label for="qr_frame_bg">Màu khung</label>
+              <div class="qr-color-row"><input id="qr_frame_bg" type="color" value="#0f172a"><input id="qr_frame_bg_hex" type="text" value="#0f172a" maxlength="7"></div>
+            </div>
+            <div class="field">
+              <label for="qr_frame_color">Màu chữ</label>
+              <div class="qr-color-row"><input id="qr_frame_color" type="color" value="#ffffff"><input id="qr_frame_color_hex" type="text" value="#ffffff" maxlength="7"></div>
+            </div>
+          </div>
+
+          <div class="qr-section-lbl">Cài đặt kỹ thuật</div>
+          <div class="grid">
+            <div class="field">
+              <label for="qr_ecc">Mức sửa lỗi (ECC)</label>
+              <select id="qr_ecc">
+                <option value="L">L — Thấp (~7%)</option>
+                <option value="M" selected>M — Trung bình (~15%)</option>
+                <option value="Q">Q — Cao (~25%)</option>
+                <option value="H">H — Rất cao (~30%, nên dùng khi có Logo)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qr_size">Kích thước xuất (px)</label>
+              <select id="qr_size">
+                <option value="256">256 × 256 px</option>
+                <option value="384">384 × 384 px</option>
+                <option value="512" selected>512 × 512 px</option>
+                <option value="1000">1000 × 1000 px</option>
+                <option value="2000">2000 × 2000 px</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qr_margin">Viền trắng (Quiet Zone): <b id="qr_margin_val">4</b></label>
+              <input id="qr_margin" type="range" min="1" max="8" value="4">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qr-right">
+        <div class="card qr-preview-card">
+          <h2>Xem trước mã QR</h2>
+          <div class="qr-stage">
+            <canvas id="qr_canvas" width="512" height="512"></canvas>
+          </div>
+          <div class="df-banner" id="qr_warn"></div>
+          <div class="qr-export-btns">
+            <button type="button" class="btn" id="qr_dl_png" style="margin-top:0">⬇ Tải PNG</button>
+            <button type="button" class="btn green" id="qr_dl_svg" style="margin-top:0">⬇ Tải SVG</button>
+            <button type="button" class="cbtn" id="qr_copy_img">📋 Copy ảnh</button>
+            <button type="button" class="cbtn" id="qr_reset">↺ Đặt lại</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>MyTools · Âm Lịch · Lãi Kép · Trading Calculator · Percentage · BMI · Text Counter · Diff Text · Weight Converter · QR Code</footer>
   </main>
 </div>
 
 <script src="js/app.js"></script>
+<script src="js/qr-engine.js"></script>
+<script src="js/tools-extra.js"></script>
 </body>
 </html>

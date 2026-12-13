@@ -154,6 +154,29 @@ So sánh khác biệt giữa 2 đoạn văn bản (thuật toán Myers diff, thu
 
 ---
 
+## 9. 🏋️ Weight Converter
+
+Quy đổi khối lượng tức thì giữa **16 đơn vị** (thuần client-side):
+
+- **Hệ mét (Metric):** Kilogram (`kg`), Gram (`g`), Milligram (`mg`), Tấn mét (`t`).
+- **Hệ Anh / Mỹ (Imperial):** Pound (`lb`), Ounce (`oz`), Stone (`st` — kèm quy đổi `st + lb`), Tấn ngắn Mỹ (2,000 lb), Tấn dài Anh (2,240 lb).
+- **Kim loại quý & Vàng:** Troy Ounce (`oz t`), Troy Pound (`lb t`), Pennyweight (`dwt`), Carat (`ct`), Grain (`gr`), Lượng/Cây vàng (`37.5 g`), Chỉ vàng (`3.75 g`).
+- **Tiện ích:** Chọn số chữ số thập phân (**Đầy đủ / 2 / 4 / 6**), bật **Hiện công thức**, hoán đổi đơn vị nhanh, **Copy** từng kết quả, **Tải CSV** và **Chuyển đổi hàng loạt (Batch)** theo từng dòng.
+
+---
+
+## 10. 🔳 QR Code Generator & Customizer
+
+Tạo và tùy biến mã QR hoàn toàn trên trình duyệt (chuẩn ISO/IEC 18004, hỗ trợ UTF-8, không dùng CDN ngoài):
+
+- **7 loại nội dung:** URL, Văn bản, WiFi (WPA/WEP/không mật khẩu), Email, Điện thoại, SMS, vCard.
+- **Màu sắc & Gradient:** 6 bảng màu nhanh (Classic, Sunset, Ocean, Forest, Midnight, Mono), đơn sắc / Linear Gradient (tùy chỉnh góc) / Radial Gradient, nền trong suốt, màu riêng cho 3 góc định vị.
+- **Hình dạng:** Tùy chọn độc lập kiểu chấm dữ liệu, khung góc và tâm góc (**Vuông / Bo góc / Tròn**).
+- **Logo & Khung chữ:** Upload logo chèn giữa mã QR (tự động chuyển mức sửa lỗi sang **H — 30%**, hỗ trợ chỉnh kích thước & nền trắng), thêm khung chữ kêu gọi quét (*QUÉT TÔI*).
+- **Xuất file:** Tải **PNG** (256px → 2000px), tải **SVG** vector sắc nét, hoặc **Copy ảnh** trực tiếp.
+
+---
+
 ## Ghi chú kỹ thuật
 - `index.html` là **single-file**: HTML + CSS + JS trong 1 file, không cần server, mở trực tiếp.
 - Source gốc lưu trong: `CommissionCalc/`, `Laikep/`, `RR Winrate calc/`.

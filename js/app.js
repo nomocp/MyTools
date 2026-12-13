@@ -11,7 +11,9 @@ const TOOLMETA = {
   bmi: ['⚖️', 'BMI', 'Chỉ số khối cơ thể & phân loại sức khỏe'],
   amlich: ['🌙', 'Âm Lịch', 'Đổi âm–dương, can chi & giờ 12 con giáp'],
   counter: ['🔤', 'Text Counter', 'Đếm ký tự / từ và đổi kiểu chữ'],
-  diff: ['🔀', 'Diff Text', 'So sánh khác biệt giữa 2 đoạn văn bản theo dòng & từ']
+  diff: ['🔀', 'Diff Text', 'So sánh khác biệt giữa 2 đoạn văn bản theo dòng & từ'],
+  weight: ['🏋️', 'Weight Converter', 'Chuyển đổi 16 đơn vị khối lượng (Hệ mét, Anh/Mỹ, Troy & Vàng VN)'],
+  qr: ['🔳', 'QR Code', 'Tạo & tùy chỉnh mã QR (màu, gradient, hình chấm, logo, khung chữ, PNG/SVG)']
 };
 function updateTopbar(v) {
   const m = TOOLMETA[v]; if (!m) return;

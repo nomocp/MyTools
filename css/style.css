@@ -346,6 +346,100 @@ table.df-table tr.is-skip td {
 mark.df-hl-add { background: rgba(74,194,107,.42); color: #fff; border-radius: 3px; padding: 0 1px; }
 mark.df-hl-del { background: rgba(255,107,98,.44); color: #fff; border-radius: 3px; padding: 0 1px; }
 
+/* Weight Converter */
+.wt-input-row { display: grid; grid-template-columns: 1.2fr 1.3fr auto; gap: 14px; align-items: end; }
+.wt-swap-wrap .cbtn { min-height: var(--tap); white-space: nowrap; }
+.wt-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: var(--s4); }
+.wt-compare {
+  margin-top: var(--s4); padding: 10px 14px; border-radius: var(--radius-sm);
+  background: rgba(76,157,255,.10); border: 1px solid rgba(76,157,255,.30);
+  color: var(--text); font-size: 13.5px; display: flex; align-items: center; gap: 8px;
+}
+.wt-compare:empty { display: none; }
+.wt-group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: var(--s3); margin-top: var(--s3); }
+.wt-item {
+  background: linear-gradient(180deg, var(--panel-2), #191f2b);
+  border: 1px solid var(--border); border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius-sm); padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 4px;
+  transition: border-color .15s, transform .1s;
+}
+.wt-item:hover { border-color: var(--accent); }
+.wt-item.is-source { border-left-color: var(--accent); background: linear-gradient(180deg, rgba(76,157,255,.14), #191f2b); }
+.wt-item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.wt-item-name { font-size: 12px; color: var(--muted); font-weight: 700; }
+.wt-src-badge {
+  font-size: 10px; text-transform: uppercase; letter-spacing: .5px;
+  background: var(--accent); color: var(--accent-ink); padding: 1px 6px; border-radius: 999px; font-weight: 800;
+}
+.wt-item-val { font-size: 20px; font-weight: 800; color: var(--text); word-break: break-all; font-variant-numeric: tabular-nums; }
+.wt-item.is-source .wt-item-val { color: var(--accent); }
+.wt-item-sub { font-size: 12px; color: var(--accent-2); font-weight: 600; }
+.wt-item-formula { font-size: 11.5px; color: var(--muted); font-family: "Cascadia Code", Consolas, monospace; }
+.wt-item-actions { display: flex; gap: 6px; margin-top: 6px; }
+.wt-mini-btn {
+  padding: 4px 9px; font-size: 11.5px; font-weight: 600; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted); cursor: pointer; transition: .15s;
+}
+.wt-mini-btn:hover { border-color: var(--accent); color: var(--accent); }
+.wt-mini-btn.copied { border-color: var(--accent-2); color: var(--accent-2); }
+
+/* QR Code Generator & Customizer */
+.qr-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr); gap: var(--s4); align-items: start; }
+.qr-preview-card { position: sticky; top: var(--s5); }
+.qr-type-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--s4); }
+.qr-type-btn {
+  min-height: 38px; padding: 0 12px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: .15s;
+}
+.qr-type-btn:hover { border-color: var(--accent); color: var(--text); }
+.qr-type-btn.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.qr-pane { display: none; }
+.qr-pane.active { display: block; }
+.qr-meta {
+  margin-top: var(--s3); font-size: 12px; color: var(--muted);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+}
+.qr-section-lbl {
+  font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px;
+  color: var(--accent); margin: 18px 0 10px; padding-top: 14px; border-top: 1px solid var(--border);
+}
+.qr-section-lbl:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+.qr-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.qr-preset {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px;
+  border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg);
+  color: var(--text); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: .15s;
+}
+.qr-preset:hover { border-color: var(--accent); }
+.qr-swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); flex-shrink: 0; }
+.qr-color-row { display: flex; gap: 8px; align-items: center; }
+.qr-color-row input[type="color"] {
+  width: 44px; min-width: 44px; height: var(--tap); padding: 3px; cursor: pointer;
+  background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+}
+.qr-color-row input[type="text"] { font-family: "Cascadia Code", Consolas, monospace; font-size: 14px; }
+.field input[type="range"] { padding: 0; min-height: 30px; background: transparent; border: none; accent-color: var(--accent); }
+.field input[type="range"]:focus { box-shadow: none; }
+.qr-logo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.qr-upload-btn { display: inline-flex; align-items: center; gap: 6px; }
+.qr-logo-name { font-size: 13px; color: var(--muted); }
+.qr-stage {
+  display: grid; place-items: center; padding: 18px; border-radius: 12px;
+  border: 1px solid var(--border-strong); margin: 12px 0 14px;
+  background-color: #1a2130;
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,.05) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,.05) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,.05) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,.05) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+#qr_canvas { max-width: 100%; height: auto; border-radius: 8px; display: block; box-shadow: var(--shadow); }
+.qr-export-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
 footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 30px; }
 
 /* ============================================================
@@ -400,6 +494,9 @@ footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 3
   .df-actions { margin-left: 0; width: 100%; }
   .df-output { font-size: 12.5px; }
   table.df-table.split { min-width: 600px; }
+  .wt-input-row { grid-template-columns: 1fr; }
+  .qr-layout { grid-template-columns: 1fr; }
+  .qr-preview-card { position: static; }
 }
 
 /* Small phones — tighten calc grids, tables, calendar */
@@ -425,4 +522,6 @@ footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 3
   .df-seg { display: flex; width: 100%; }
   .df-seg-btn { flex: 1; text-align: center; }
   .df-textarea { min-height: 140px; font-size: 16px; }
+  .wt-group-grid { grid-template-columns: 1fr; }
+  .qr-export-btns { grid-template-columns: 1fr; }
 }
