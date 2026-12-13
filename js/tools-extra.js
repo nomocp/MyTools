@@ -834,6 +834,17 @@
       });
     });
 
+    // Customizer sub-tabs (Color / Shape / Logo & Frame / Tech)
+    document.querySelectorAll('.qr-ctab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.qr-ctab').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.qr-cpanel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = byId(btn.dataset.qpanel);
+        if (panel) panel.classList.add('active');
+      });
+    });
+
     // Fill mode buttons
     document.querySelectorAll('.qr-fill-btn').forEach(btn => {
       btn.addEventListener('click', () => {

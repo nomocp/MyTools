@@ -33,7 +33,60 @@ document.querySelectorAll('.subtab').forEach(t => t.addEventListener('click', ()
   scope.querySelectorAll('.subview').forEach(x => x.classList.remove('active'));
   t.classList.add('active');
   $(t.dataset.sub).classList.add('active');
+  if (scope.id === 'weight' && $('wt_results')) {
+    $('wt_results').style.display = t.dataset.sub === 'wt_single' ? '' : 'none';
+  }
 }));
+
+// ---------- sidebar collapse & quick search ----------
+const appLayout = $('app_layout');
+const sbToggle = $('sb_toggle');
+if (appLayout && sbToggle) {
+  if (localStorage.getItem('mytools_sb_collapsed') === '1') appLayout.classList.add('collapsed');
+  document.querySelectorAll('.navlist .tab').forEach(el => {
+    const lbl = el.querySelector('.lbl');
+    if (lbl && !el.title) el.title = lbl.textContent.trim();
+  });
+  sbToggle.addEventListener('click', () => {
+    appLayout.classList.toggle('collapsed');
+    localStorage.setItem('mytools_sb_collapsed', appLayout.classList.contains('collapsed') ? '1' : '0');
+  });
+}
+
+const navSearch = $('nav_search');
+if (navSearch) {
+  function filterNav() {
+    const q = navSearch.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    document.querySelectorAll('.nav-group').forEach(grp => {
+      let visible = 0;
+      grp.querySelectorAll('.tab[data-view]').forEach(btn => {
+        const txt = (btn.textContent + ' ' + (btn.dataset.kw || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        const match = !q || txt.includes(q);
+        btn.classList.toggle('hidden', !match);
+        if (match) visible++;
+      });
+      grp.classList.toggle('hidden', visible === 0);
+    });
+  }
+  navSearch.addEventListener('input', filterNav);
+  navSearch.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const first = document.querySelector('.navlist .tab[data-view]:not(.hidden)');
+      if (first) first.click();
+    } else if (e.key === 'Escape') {
+      navSearch.value = '';
+      filterNav();
+      navSearch.blur();
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+      e.preventDefault();
+      if (appLayout) appLayout.classList.remove('collapsed');
+      navSearch.focus();
+    }
+  });
+}
 
 // ---------- Commission (from main.cpp) ----------
 function calcCommission() {
@@ -78,7 +131,11 @@ const lkTable = $('lk_table');
 const lkStats = $('lk_stats');
 const lkWrap = $('lk_tablewrap');
 
-function showLkTable() { lkWrap.style.display = 'block'; }
+function showLkTable() {
+  lkWrap.style.display = 'block';
+  const empty = $('lk_empty');
+  if (empty) empty.style.display = 'none';
+}
 
 // two-way link target <-> percent
 const initInput = $('lk2_money'), targetIn = $('lk2_target'), percentIn = $('lk2_percent');

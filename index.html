@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MyTools — Trading Toolkit</title>
+<title>MyTools — All-in-One Toolkit</title>
 <link rel="icon" type="image/png" sizes="32x32" href="res/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="res/favicon-64x64.png">
 <link rel="icon" type="image/png" sizes="256x256" href="res/favicon-256x256.png">
@@ -11,674 +11,743 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="layout">
-  <aside class="sidebar">
+<div class="layout" id="app_layout">
+  <aside class="sidebar" id="sidebar">
     <div class="brand">
       <img class="logo" src="res/favicon-256x256.png" alt="MyTools logo">
-      <div>
+      <div class="brand-txt">
         <h1>MyTools</h1>
-        <p>Trading toolkit</p>
+        <p>All-in-One Toolkit</p>
       </div>
+      <button type="button" class="sb-toggle" id="sb_toggle" title="Thu gọn / mở rộng menu" aria-label="Thu gọn menu">◀</button>
     </div>
-    <div class="nav-label">Công cụ</div>
-    <nav class="navlist">
-      <button class="tab active" data-view="amlich"><span class="ic">🌙</span> Âm Lịch</button>
-      <button class="tab" data-view="laikep"><span class="ic">📈</span> Lãi Kép</button>
-      <button class="tab" data-view="trading"><span class="ic">💰</span> Trading Calculator</button>
-      <button class="tab" data-view="percent"><span class="ic">%</span> Percentage</button>
-      <button class="tab" data-view="bmi"><span class="ic">⚖️</span> BMI</button>
-      <button class="tab" data-view="counter"><span class="ic">🔤</span> Text Counter</button>
-      <button class="tab" data-view="diff"><span class="ic">🔀</span> Diff Text</button>
-      <button class="tab" data-view="weight"><span class="ic">🏋️</span> Weight Converter</button>
-      <button class="tab" data-view="qr"><span class="ic">🔳</span> QR Code</button>
-      <a class="tab docs-link" href="docs.html"><span class="ic">📖</span> Tài liệu</a>
+
+    <div class="sb-search-wrap">
+      <input id="nav_search" type="search" placeholder="Tìm công cụ... (/)" autocomplete="off" aria-label="Tìm công cụ">
+    </div>
+
+    <nav class="navlist" id="navlist">
+      <div class="nav-group">
+        <div class="nav-label">Tài chính &amp; Trading</div>
+        <button class="tab" data-view="trading" data-kw="trading commission risk reward winrate lot"><span class="ic">💰</span><span class="lbl">Trading Calc</span></button>
+        <button class="tab" data-view="laikep" data-kw="lai kep compound interest rut muc tieu"><span class="ic">📈</span><span class="lbl">Lãi Kép</span></button>
+        <button class="tab" data-view="percent" data-kw="percentage phan tram change diff"><span class="ic">%</span><span class="lbl">Percentage</span></button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Tiện ích &amp; Đổi đơn vị</div>
+        <button class="tab active" data-view="amlich" data-kw="am lich duong lich can chi con giap ngay"><span class="ic">🌙</span><span class="lbl">Âm Lịch</span></button>
+        <button class="tab" data-view="weight" data-kw="weight converter khoi luong kg lb oz vang luong chi"><span class="ic">🏋️</span><span class="lbl">Weight Converter</span></button>
+        <button class="tab" data-view="bmi" data-kw="bmi suc khoe can nang chieu cao"><span class="ic">⚖️</span><span class="lbl">BMI</span></button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Văn bản</div>
+        <button class="tab" data-view="counter" data-kw="text counter case dem tu ky tu chu hoa"><span class="ic">🔤</span><span class="lbl">Text Counter</span></button>
+        <button class="tab" data-view="diff" data-kw="diff text so sanh khac biet van ban"><span class="ic">🔀</span><span class="lbl">Diff Text</span></button>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Tạo mã</div>
+        <button class="tab" data-view="qr" data-kw="qr code generator customizer logo wifi vcard svg png"><span class="ic">🔳</span><span class="lbl">QR Code</span></button>
+      </div>
+
+      <a class="tab docs-link" href="docs.html" title="Tài liệu hướng dẫn"><span class="ic">📖</span><span class="lbl">Tài liệu</span></a>
     </nav>
   </aside>
 
   <main class="content">
-  <div class="topbar">
-    <div class="tb-icon" id="tb_icon">🌙</div>
-    <div>
-      <div class="tb-title" id="tb_title">Âm Lịch</div>
-      <div class="tb-desc" id="tb_desc">Đổi âm–dương, can chi & giờ 12 con giáp</div>
-    </div>
-  </div>
-  <!-- ============ TRADING CALCULATOR (Commission + Risk/Reward) ============ -->
-  <section class="view" id="trading">
-    <div class="card">
-      <h2>Commission Calculator</h2>
-      <p class="sub">Tính phí commission và số point tối thiểu để hòa/thắng.</p>
-      <div class="grid">
-        <div class="field">
-          <label>Tick Price (giá / point)</label>
-          <input id="c_tick" type="number" step="any" value="0.01">
-        </div>
-        <div class="field">
-          <label>Commission / 1 Lot</label>
-          <input id="c_com" type="number" step="any" value="4.5">
-        </div>
-        <div class="field">
-          <label>Lot Size</label>
-          <input id="c_lot" type="number" step="any" value="0.21">
+    <header class="topbar">
+      <div class="tb-left">
+        <div class="tb-icon" id="tb_icon">🌙</div>
+        <div class="tb-meta">
+          <div class="tb-title" id="tb_title">Âm Lịch</div>
+          <div class="tb-desc" id="tb_desc">Đổi âm–dương, can chi &amp; giờ 12 con giáp</div>
         </div>
       </div>
-      <div class="results">
-        <div class="chip"><div class="k">Commission</div><div class="v blue" id="c_out_com">—</div></div>
-        <div class="chip"><div class="k">Min point to win</div><div class="v pos" id="c_out_pt">—</div></div>
-      </div>
-    </div>
+      <div class="tb-badge">100% Client-Side</div>
+    </header>
 
-    <div class="card">
-      <h2>Profit theo Win Rate</h2>
-      <p class="sub">Kỳ vọng lợi nhuận mỗi lệnh (R) từ win rate và tỷ lệ R:R.</p>
-      <div class="grid">
-        <div class="field"><label>Win Rate (%)</label><input id="r_wr" type="number" step="any" value="20"></div>
-        <div class="field"><label>Risk</label><input id="r_risk" type="number" step="any" value="1"></div>
-        <div class="field"><label>Reward</label><input id="r_reward" type="number" step="any" value="9"></div>
-      </div>
-      <div class="results">
-        <div class="chip"><div class="k">R:R</div><div class="v blue" id="r_rr">—</div></div>
-        <div class="chip"><div class="k">Profit / trade</div><div class="v" id="r_profit">—</div></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Min Win Rate cần thiết</h2>
-      <p class="sub">Win rate tối thiểu để đạt lợi nhuận kỳ vọng (R) mỗi lệnh.</p>
-      <div class="grid">
-        <div class="field"><label>Risk</label><input id="m_risk" type="number" step="any" value="1"></div>
-        <div class="field"><label>Reward</label><input id="m_reward" type="number" step="any" value="9"></div>
-        <div class="field"><label>Profit kỳ vọng (R)</label><input id="m_profit" type="number" step="any" value="1"></div>
-      </div>
-      <div class="results">
-        <div class="chip"><div class="k">Min Win Rate</div><div class="v pos" id="m_out">—</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ LAI KEP ============ -->
-  <section class="view" id="laikep">
-    <div class="card">
-      <div class="note">
-        ◈ 1 Năm: 260 ngày trừ T7, CN (tính theo tuần). &nbsp; ◈ 1 Năm: <b>52 tuần</b>. &nbsp; ◈ 1 Tháng: <b>24 ngày</b>.
-      </div>
-      <div class="subtabs">
-        <button class="subtab active" data-sub="lk1">Lãi kép + Rút</button>
-        <button class="subtab" data-sub="lk2">Từ Mục Tiêu</button>
-      </div>
-
-      <!-- Sub 1 -->
-      <div class="subview active" id="lk1">
-        <div class="grid">
-          <div class="field"><label>Vốn ban đầu</label><input id="lk_money" type="number" value="1000" min="0"></div>
-          <div class="field"><label>Lãi suất (%)</label><input id="lk_interest" type="number" value="40" min="0"></div>
-          <div class="field"><label>Thêm mỗi kỳ</label><input id="lk_adding" type="number" value="0" min="0"></div>
-          <div class="field"><label>Số kỳ thêm (-1 = tất cả)</label><input id="lk_addingNum" type="number" value="-1" min="-1"></div>
-          <div class="field"><label>Kỳ hạn</label><input id="lk_period" type="number" value="12" min="0"></div>
-          <div class="field"><label>Rút mỗi kỳ (%)</label><input id="lk_withdraw" type="number" value="0" min="0"></div>
-          <div class="field"><label>Bắt đầu rút từ kỳ</label><input id="lk_startWithdraw" type="number" value="0" min="0"></div>
-        </div>
-        <button class="btn green" id="lk_submit">Tính</button>
-      </div>
-
-      <!-- Sub 2 -->
-      <div class="subview" id="lk2">
-        <div class="grid">
-          <div class="field"><label>Vốn ban đầu</label><input id="lk2_money" type="number" value="1000" min="0"></div>
-          <div class="field"><label>Mục tiêu</label><input id="lk2_target" type="number" value="10000" min="0"></div>
-          <div class="field"><label>Phần trăm (%)</label><input id="lk2_percent" type="number"></div>
-          <div class="field"><label>Kỳ hạn</label><input id="lk2_period" type="number" value="12" min="0"></div>
-        </div>
-        <button class="btn green" id="lk2_submit">Tính</button>
-      </div>
-
-      <div class="stats" id="lk_stats" style="display:none"></div>
-      <div class="table-wrap" id="lk_tablewrap" style="display:none">
-        <table id="lk_table"></table>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ PERCENTAGE ============ -->
-  <section class="view" id="percent">
-    <div class="card">
-      <h2>Percentage Calculator</h2>
-      <p class="sub">3 dạng cơ bản — điền 2 ô, kết quả tự tính (theo calculator.net).</p>
-
-      <div class="pc-line">
-        <span>Bao nhiêu là</span>
-        <input class="pc-inp" id="p1_a" type="number" step="any" value="10">
-        <span>% của</span>
-        <input class="pc-inp" id="p1_b" type="number" step="any" value="250">
-        <span>=</span>
-        <b class="pc-res" id="p1_out">—</b>
-      </div>
-
-      <div class="pc-line">
-        <input class="pc-inp" id="p2_a" type="number" step="any" value="25">
-        <span>là bao nhiêu % của</span>
-        <input class="pc-inp" id="p2_b" type="number" step="any" value="250">
-        <span>=</span>
-        <b class="pc-res" id="p2_out">—</b>
-        <span>%</span>
-      </div>
-
-      <div class="pc-line">
-        <input class="pc-inp" id="p3_a" type="number" step="any" value="25">
-        <span>là</span>
-        <input class="pc-inp" id="p3_b" type="number" step="any" value="10">
-        <span>% của số nào =</span>
-        <b class="pc-res" id="p3_out">—</b>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Percentage Change</h2>
-      <p class="sub">% tăng/giảm khi đi từ giá trị đầu → giá trị cuối.</p>
-      <div class="grid">
-        <div class="field"><label>Từ (V₁)</label><input id="pc_from" type="number" step="any" value="100"></div>
-        <div class="field"><label>Đến (V₂)</label><input id="pc_to" type="number" step="any" value="150"></div>
-      </div>
-      <div class="results">
-        <div class="chip"><div class="k">Thay đổi</div><div class="v" id="pc_change">—</div></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Percentage Difference</h2>
-      <p class="sub">Khác biệt tương đối giữa 2 số: |V₁−V₂| / ((V₁+V₂)/2).</p>
-      <div class="grid">
-        <div class="field"><label>Giá trị 1</label><input id="pd_a" type="number" step="any" value="10"></div>
-        <div class="field"><label>Giá trị 2</label><input id="pd_b" type="number" step="any" value="12"></div>
-      </div>
-      <div class="results">
-        <div class="chip"><div class="k">Chênh lệch</div><div class="v blue" id="pd_out">—</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ BMI ============ -->
-  <section class="view" id="bmi">
-    <div class="card">
-      <h2>BMI Calculator</h2>
-      <p class="sub">Chỉ số khối cơ thể (theo calculator.net) — chọn hệ đơn vị.</p>
-      <div class="subtabs">
-        <button class="subtab active" data-sub="bmi_metric">Metric (cm / kg)</button>
-        <button class="subtab" data-sub="bmi_us">US (ft·in / lb)</button>
-      </div>
-
-      <div class="subview active" id="bmi_metric">
-        <div class="grid">
-          <div class="field"><label>Chiều cao (cm)</label><input id="bmi_cm" type="number" step="any" value="170"></div>
-          <div class="field"><label>Cân nặng (kg)</label><input id="bmi_kg" type="number" step="any" value="65"></div>
-        </div>
-      </div>
-      <div class="subview" id="bmi_us">
-        <div class="grid">
-          <div class="field"><label>Chiều cao (ft)</label><input id="bmi_ft" type="number" step="any" value="5"></div>
-          <div class="field"><label>(in)</label><input id="bmi_in" type="number" step="any" value="7"></div>
-          <div class="field"><label>Cân nặng (lb)</label><input id="bmi_lb" type="number" step="any" value="143"></div>
-        </div>
-      </div>
-
-      <div class="results">
-        <div class="chip"><div class="k">BMI</div><div class="v blue" id="bmi_val">—</div></div>
-        <div class="chip"><div class="k">Phân loại</div><div class="v" id="bmi_cat">—</div></div>
-        <div class="chip"><div class="k">Cân nặng khỏe mạnh</div><div class="v pos" id="bmi_range" style="font-size:16px">—</div></div>
-      </div>
-      <div id="bmi_scale" style="margin-top:18px"></div>
-    </div>
-  </section>
-
-  <!-- ============ ÂM LỊCH ============ -->
-  <section class="view active" id="amlich">
-    <div class="card">
-      <h2>Lịch âm theo tháng</h2>
-      <p class="sub">Ô lớn = ngày dương, số nhỏ = ngày âm (mùng 1 hiện tháng âm).</p>
-      <div id="al_cal"></div>
-    </div>
-
-    <div class="card">
-      <h2>Âm Dương Lịch</h2>
-      <p class="sub">Đổi dương → âm, can chi năm/tháng/ngày (múi giờ VN +7).</p>
-      <div class="grid">
-        <div class="field"><label>Ngày dương lịch (dd/mm/yyyy)</label><input id="al_date" type="text" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10"></div>
-        <div class="field" style="justify-content:flex-end"><button class="btn" id="al_today" style="margin:0">Hôm nay</button></div>
-      </div>
-      <div class="results" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
-        <div class="chip"><div class="k">Âm lịch</div><div class="v blue" id="al_lunar" style="font-size:17px">—</div></div>
-        <div class="chip"><div class="k">Năm</div><div class="v" id="al_year" style="font-size:16px">—</div></div>
-        <div class="chip"><div class="k">Tháng</div><div class="v" id="al_month" style="font-size:16px">—</div></div>
-        <div class="chip"><div class="k">Ngày</div><div class="v" id="al_day" style="font-size:16px">—</div></div>
-        <div class="chip"><div class="k">Tiết khí</div><div class="v" id="al_tiet" style="font-size:15px">—</div></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Giờ theo 12 con giáp</h2>
-      <p class="sub">Can chi từng giờ trong ngày đã chọn. Dòng tô xanh = giờ hiện tại theo múi giờ.</p>
-      <div class="grid" style="margin-bottom:6px">
-        <div class="field"><label>Múi giờ</label>
-          <select id="al_tz">
-            <option value="7" selected>UTC+7 (Việt Nam)</option>
-            <option value="8">UTC+8</option>
-            <option value="9">UTC+9</option>
-            <option value="0">UTC+0</option>
-            <option value="-5">UTC−5</option>
-            <option value="-8">UTC−8</option>
-          </select>
-        </div>
-      </div>
-      <div class="table-wrap" style="max-height:none"><table id="al_hours"></table></div>
-    </div>
-  </section>
-
-  <!-- ============ TEXT COUNTER ============ -->
-  <section class="view" id="counter">
-    <div class="card">
-      <h2>Text Counter + Case Converter</h2>
-      <p class="sub">Đếm ký tự / từ / câu / đoạn / dòng và đổi kiểu chữ.</p>
-      <textarea id="tc_text" placeholder="Nhập hoặc dán văn bản..." style="width:100%;min-height:200px;background:var(--bg);border:1px solid var(--border-strong);color:var(--text);border-radius:9px;padding:12px 14px;font-size:16px;resize:vertical;outline:none;font-family:inherit;line-height:1.6"></textarea>
-      <div class="results" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
-        <div class="chip"><div class="k">Ký tự</div><div class="v blue" id="tc_chars">0</div></div>
-        <div class="chip"><div class="k">Không dấu cách</div><div class="v" id="tc_nospace">0</div></div>
-        <div class="chip"><div class="k">Từ</div><div class="v" id="tc_words">0</div></div>
-        <div class="chip"><div class="k">Câu</div><div class="v" id="tc_sentences">0</div></div>
-        <div class="chip"><div class="k">Đoạn</div><div class="v" id="tc_paras">0</div></div>
-        <div class="chip"><div class="k">Dòng</div><div class="v" id="tc_lines">0</div></div>
-        <div class="chip"><div class="k">Đọc (~200 wpm)</div><div class="v pos" id="tc_read" style="font-size:16px">0s</div></div>
-      </div>
-      <div class="case-btns" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px">
-        <button class="cbtn" data-case="upper">UPPER CASE</button>
-        <button class="cbtn" data-case="lower">lower case</button>
-        <button class="cbtn" data-case="sentence">Sentence case</button>
-        <button class="cbtn" data-case="title">Title Case</button>
-        <button class="cbtn" data-case="alt">aLtErNaTiNg</button>
-        <button class="cbtn" data-case="inverse">InVeRsE</button>
-        <button class="cbtn" data-case="clear" style="margin-left:auto">✕ Xóa</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ DIFF TEXT ============ -->
-  <section class="view" id="diff">
-    <div class="card">
-      <h2>So sánh văn bản</h2>
-      <p class="sub">Dán 2 đoạn văn bản để xem khác biệt từng dòng và tô sáng từng từ thay đổi.</p>
-      <div class="df-inputs">
-        <div class="field">
-          <label for="df_left">Văn bản gốc (Original)</label>
-          <textarea id="df_left" class="df-textarea" spellcheck="false" placeholder="Nhập hoặc dán văn bản gốc..."></textarea>
-        </div>
-        <div class="field">
-          <label for="df_right">Văn bản mới (Modified)</label>
-          <textarea id="df_right" class="df-textarea" spellcheck="false" placeholder="Nhập hoặc dán văn bản mới..."></textarea>
-        </div>
-      </div>
-      <div class="df-toolbar">
-        <div class="df-seg" role="group" aria-label="Chế độ hiển thị">
-          <button type="button" class="df-seg-btn active" data-dfmode="split">Song song</button>
-          <button type="button" class="df-seg-btn" data-dfmode="unified">Gộp dòng</button>
-        </div>
-        <div class="df-opts">
-          <label class="df-opt"><input type="checkbox" id="df_icase"> Bỏ qua hoa/thường</label>
-          <label class="df-opt"><input type="checkbox" id="df_iws"> Bỏ qua khoảng trắng</label>
-          <label class="df-opt"><input type="checkbox" id="df_onlydiff"> Chỉ dòng khác</label>
-        </div>
-        <div class="df-actions">
-          <button type="button" class="cbtn" id="df_swap">⇄ Đổi chỗ</button>
-          <button type="button" class="cbtn" id="df_sample">Mẫu thử</button>
-          <button type="button" class="cbtn" id="df_clear">✕ Xóa</button>
-        </div>
-      </div>
-      <div class="results df-stats" style="grid-template-columns:repeat(auto-fit,minmax(125px,1fr))">
-        <div class="chip"><div class="k">Thêm</div><div class="v pos" id="df_add">0</div></div>
-        <div class="chip"><div class="k">Xóa</div><div class="v neg" id="df_del">0</div></div>
-        <div class="chip"><div class="k">Sửa</div><div class="v warn" id="df_mod">0</div></div>
-        <div class="chip"><div class="k">Giống nhau</div><div class="v blue" id="df_same">0</div></div>
-        <div class="chip"><div class="k">Tương đồng</div><div class="v" id="df_sim">—</div></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Kết quả so sánh</h2>
-      <div class="df-banner" id="df_banner"></div>
-      <div class="df-output" id="df_out"></div>
-    </div>
-  </section>
-
-  <!-- ============ WEIGHT CONVERTER ============ -->
-  <section class="view" id="weight">
-    <div class="card">
-      <h2>Chuyển đổi khối lượng</h2>
-      <p class="sub">Quy đổi nhanh giữa 16 đơn vị: Hệ mét, Hệ Anh/Mỹ, Kim loại quý (Troy) &amp; Vàng Việt Nam (Lượng/Chỉ).</p>
-      <div class="wt-input-row">
-        <div class="field">
-          <label for="wt_val">Giá trị</label>
-          <input id="wt_val" type="number" step="any" value="75" placeholder="Nhập số...">
-        </div>
-        <div class="field">
-          <label for="wt_unit">Đơn vị nguồn</label>
-          <select id="wt_unit">
-            <optgroup label="Hệ mét (Metric)">
-              <option value="kg" selected>Kilogram (kg)</option>
-              <option value="g">Gram (g)</option>
-              <option value="mg">Milligram (mg)</option>
-              <option value="t">Tấn mét (t)</option>
-            </optgroup>
-            <optgroup label="Hệ Anh / Mỹ (Imperial)">
-              <option value="lb">Pound (lb)</option>
-              <option value="oz">Ounce (oz)</option>
-              <option value="st">Stone (st)</option>
-              <option value="short_ton">Tấn ngắn Mỹ (2,000 lb)</option>
-              <option value="long_ton">Tấn dài Anh (2,240 lb)</option>
-            </optgroup>
-            <optgroup label="Kim loại quý &amp; Vàng">
-              <option value="ozt">Troy Ounce (oz t)</option>
-              <option value="lbt">Troy Pound (lb t)</option>
-              <option value="dwt">Pennyweight (dwt)</option>
-              <option value="ct">Carat (ct)</option>
-              <option value="gr">Grain (gr)</option>
-              <option value="luong">Lượng / Cây vàng (37.5 g)</option>
-              <option value="chi">Chỉ vàng (3.75 g)</option>
-            </optgroup>
-          </select>
-        </div>
-        <div class="field wt-swap-wrap">
-          <label>&nbsp;</label>
-          <button type="button" class="cbtn" id="wt_swap" title="Đổi sang đơn vị vừa dùng">⇄ Đổi sang lb</button>
-        </div>
-      </div>
-
-      <div class="wt-toolbar">
-        <div class="df-seg" role="group" aria-label="Số chữ số thập phân">
-          <button type="button" class="df-seg-btn wt-dec-btn active" data-dec="full">Đầy đủ</button>
-          <button type="button" class="df-seg-btn wt-dec-btn" data-dec="2">2 số lẻ</button>
-          <button type="button" class="df-seg-btn wt-dec-btn" data-dec="4">4 số lẻ</button>
-          <button type="button" class="df-seg-btn wt-dec-btn" data-dec="6">6 số lẻ</button>
-        </div>
-        <label class="df-opt"><input type="checkbox" id="wt_formula"> Hiện công thức</label>
-        <div class="df-actions">
-          <button type="button" class="cbtn" id="wt_csv">⬇ Tải CSV</button>
-          <button type="button" class="cbtn" id="wt_clear">✕ Xóa</button>
-        </div>
-      </div>
-
-      <div class="wt-compare" id="wt_compare"></div>
-    </div>
-
-    <div id="wt_results"></div>
-
-    <div class="card">
-      <h2>Chuyển đổi hàng loạt (Batch)</h2>
-      <p class="sub">Dán danh sách số (mỗi dòng 1 giá trị) để quy đổi cùng lúc và xuất CSV.</p>
-      <div class="grid" style="margin-bottom:14px">
-        <div class="field">
-          <label for="wt_b_from">Từ đơn vị</label>
-          <select id="wt_b_from"></select>
-        </div>
-        <div class="field">
-          <label for="wt_b_to">Sang đơn vị</label>
-          <select id="wt_b_to"></select>
-        </div>
-      </div>
-      <div class="df-inputs">
-        <div class="field">
-          <label for="wt_b_in">Danh sách đầu vào</label>
-          <textarea id="wt_b_in" class="df-textarea" style="min-height:130px" placeholder="Ví dụ:&#10;10&#10;25.5&#10;75&#10;100"></textarea>
-        </div>
-        <div class="field">
-          <label for="wt_b_out">Kết quả quy đổi</label>
-          <textarea id="wt_b_out" class="df-textarea" style="min-height:130px" readonly placeholder="Kết quả sẽ hiện ở đây..."></textarea>
-        </div>
-      </div>
-      <div class="df-toolbar">
-        <div class="df-actions" style="margin-left:0">
-          <button type="button" class="cbtn" id="wt_b_copy">📋 Copy kết quả</button>
-          <button type="button" class="cbtn" id="wt_b_csv">⬇ Tải CSV hàng loạt</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ QR CODE GENERATOR & CUSTOMIZER ============ -->
-  <section class="view" id="qr">
-    <div class="qr-layout">
-      <div class="qr-left">
+    <!-- ============ TRADING CALCULATOR (3-column bento) ============ -->
+    <section class="view" id="trading">
+      <div class="bento-3">
         <div class="card">
-          <h2>Nội dung mã QR</h2>
-          <p class="sub">Chọn loại nội dung và nhập thông tin — mã QR cập nhật tức thì trên trình duyệt.</p>
-          <div class="qr-type-tabs" role="tablist">
-            <button type="button" class="qr-type-btn active" data-qtype="url">🔗 URL</button>
-            <button type="button" class="qr-type-btn" data-qtype="text">📝 Văn bản</button>
-            <button type="button" class="qr-type-btn" data-qtype="wifi">📶 WiFi</button>
-            <button type="button" class="qr-type-btn" data-qtype="email">✉️ Email</button>
-            <button type="button" class="qr-type-btn" data-qtype="phone">📞 Điện thoại</button>
-            <button type="button" class="qr-type-btn" data-qtype="sms">💬 SMS</button>
-            <button type="button" class="qr-type-btn" data-qtype="vcard">👤 vCard</button>
+          <h2>Commission Calculator</h2>
+          <p class="sub">Phí commission &amp; số point tối thiểu để hòa/thắng.</p>
+          <div class="stack-fields">
+            <div class="field"><label for="c_tick">Tick Price (giá / point)</label><input id="c_tick" type="number" step="any" value="0.01"></div>
+            <div class="field"><label for="c_com">Commission / 1 Lot</label><input id="c_com" type="number" step="any" value="4.5"></div>
+            <div class="field"><label for="c_lot">Lot Size</label><input id="c_lot" type="number" step="any" value="0.21"></div>
           </div>
+          <div class="results results-2">
+            <div class="chip"><div class="k">Commission</div><div class="v blue" id="c_out_com">—</div></div>
+            <div class="chip"><div class="k">Min point</div><div class="v pos" id="c_out_pt">—</div></div>
+          </div>
+        </div>
 
-          <!-- URL -->
-          <div class="qr-pane active" id="qr_pane_url">
-            <div class="field">
-              <label for="qr_url">Đường dẫn (URL)</label>
-              <input id="qr_url" type="url" value="https://example.com" placeholder="https://example.com">
+        <div class="card">
+          <h2>Profit theo Win Rate</h2>
+          <p class="sub">Kỳ vọng lợi nhuận mỗi lệnh (R) từ win rate &amp; R:R.</p>
+          <div class="stack-fields">
+            <div class="field"><label for="r_wr">Win Rate (%)</label><input id="r_wr" type="number" step="any" value="20"></div>
+            <div class="field"><label for="r_risk">Risk</label><input id="r_risk" type="number" step="any" value="1"></div>
+            <div class="field"><label for="r_reward">Reward</label><input id="r_reward" type="number" step="any" value="9"></div>
+          </div>
+          <div class="results results-2">
+            <div class="chip"><div class="k">R:R</div><div class="v blue" id="r_rr">—</div></div>
+            <div class="chip"><div class="k">Profit / trade</div><div class="v" id="r_profit">—</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Min Win Rate cần thiết</h2>
+          <p class="sub">Win rate tối thiểu để đạt lợi nhuận kỳ vọng (R).</p>
+          <div class="stack-fields">
+            <div class="field"><label for="m_risk">Risk</label><input id="m_risk" type="number" step="any" value="1"></div>
+            <div class="field"><label for="m_reward">Reward</label><input id="m_reward" type="number" step="any" value="9"></div>
+            <div class="field"><label for="m_profit">Profit kỳ vọng (R)</label><input id="m_profit" type="number" step="any" value="1"></div>
+          </div>
+          <div class="results">
+            <div class="chip"><div class="k">Min Win Rate</div><div class="v pos" id="m_out">—</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LÃI KÉP (2-column split: Controls+Stats | Table) ============ -->
+    <section class="view" id="laikep">
+      <div class="lk-layout">
+        <div class="card lk-side">
+          <div class="card-head">
+            <div>
+              <h2>Thiết lập Lãi Kép</h2>
+              <p class="sub" style="margin-bottom:0">1 năm = <b>52 tuần</b> / <b>260 ngày</b> · 1 tháng = <b>24 ngày</b></p>
             </div>
           </div>
 
-          <!-- Text -->
-          <div class="qr-pane" id="qr_pane_text">
-            <div class="field">
-              <label for="qr_text">Nội dung văn bản</label>
-              <textarea id="qr_text" class="df-textarea" style="min-height:110px;font-family:inherit" placeholder="Nhập văn bản bất kỳ (hỗ trợ tiếng Việt UTF-8)..."></textarea>
+          <div class="subtabs" style="margin-top:12px">
+            <button class="subtab active" data-sub="lk1">Lãi kép + Rút</button>
+            <button class="subtab" data-sub="lk2">Từ Mục Tiêu</button>
+          </div>
+
+          <div class="subview active" id="lk1">
+            <div class="grid-2">
+              <div class="field"><label for="lk_money">Vốn ban đầu</label><input id="lk_money" type="number" value="1000" min="0"></div>
+              <div class="field"><label for="lk_interest">Lãi suất (%)</label><input id="lk_interest" type="number" value="40" min="0"></div>
+              <div class="field"><label for="lk_adding">Thêm mỗi kỳ</label><input id="lk_adding" type="number" value="0" min="0"></div>
+              <div class="field"><label for="lk_addingNum">Số kỳ thêm (-1 = hết)</label><input id="lk_addingNum" type="number" value="-1" min="-1"></div>
+              <div class="field"><label for="lk_period">Kỳ hạn</label><input id="lk_period" type="number" value="12" min="0"></div>
+              <div class="field"><label for="lk_withdraw">Rút mỗi kỳ (%)</label><input id="lk_withdraw" type="number" value="0" min="0"></div>
+              <div class="field span-2"><label for="lk_startWithdraw">Bắt đầu rút từ kỳ</label><input id="lk_startWithdraw" type="number" value="0" min="0"></div>
+            </div>
+            <button class="btn green full-w" id="lk_submit">Tính bảng lãi kép</button>
+          </div>
+
+          <div class="subview" id="lk2">
+            <div class="grid-2">
+              <div class="field"><label for="lk2_money">Vốn ban đầu</label><input id="lk2_money" type="number" value="1000" min="0"></div>
+              <div class="field"><label for="lk2_target">Mục tiêu</label><input id="lk2_target" type="number" value="10000" min="0"></div>
+              <div class="field"><label for="lk2_percent">Phần trăm (%)</label><input id="lk2_percent" type="number"></div>
+              <div class="field"><label for="lk2_period">Kỳ hạn</label><input id="lk2_period" type="number" value="12" min="0"></div>
+            </div>
+            <button class="btn green full-w" id="lk2_submit">Tính từ mục tiêu</button>
+          </div>
+
+          <div class="stats" id="lk_stats" style="display:none"></div>
+        </div>
+
+        <div class="card lk-main">
+          <h2>Bảng chi tiết theo kỳ</h2>
+          <p class="sub">Bấm nút <b>Tính</b> ở cột trái để mô phỏng vốn, tổng lãi và chênh lệch từng kỳ.</p>
+          <div class="table-wrap lk-table-wrap" id="lk_tablewrap" style="display:none">
+            <table id="lk_table"></table>
+          </div>
+          <div class="empty-hint" id="lk_empty">Chưa có dữ liệu — hãy nhập thông số và bấm <b>Tính</b>.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PERCENTAGE (2-column bento) ============ -->
+    <section class="view" id="percent">
+      <div class="bento-2-wide">
+        <div class="card">
+          <h2>Percentage Calculator</h2>
+          <p class="sub">3 dạng cơ bản — điền 2 ô, kết quả tự động cập nhật.</p>
+
+          <div class="pc-line">
+            <span>Bao nhiêu là</span>
+            <input class="pc-inp" id="p1_a" type="number" step="any" value="10">
+            <span>% của</span>
+            <input class="pc-inp" id="p1_b" type="number" step="any" value="250">
+            <span>=</span>
+            <b class="pc-res" id="p1_out">—</b>
+          </div>
+
+          <div class="pc-line">
+            <input class="pc-inp" id="p2_a" type="number" step="any" value="25">
+            <span>là bao nhiêu % của</span>
+            <input class="pc-inp" id="p2_b" type="number" step="any" value="250">
+            <span>=</span>
+            <b class="pc-res" id="p2_out">—</b>
+            <span>%</span>
+          </div>
+
+          <div class="pc-line">
+            <input class="pc-inp" id="p3_a" type="number" step="any" value="25">
+            <span>là</span>
+            <input class="pc-inp" id="p3_b" type="number" step="any" value="10">
+            <span>% của số nào =</span>
+            <b class="pc-res" id="p3_out">—</b>
+          </div>
+        </div>
+
+        <div class="stack-cards">
+          <div class="card">
+            <h2>Percentage Change</h2>
+            <p class="sub">% tăng/giảm từ V₁ → V₂.</p>
+            <div class="grid-2">
+              <div class="field"><label for="pc_from">Từ (V₁)</label><input id="pc_from" type="number" step="any" value="100"></div>
+              <div class="field"><label for="pc_to">Đến (V₂)</label><input id="pc_to" type="number" step="any" value="150"></div>
+            </div>
+            <div class="results">
+              <div class="chip"><div class="k">Thay đổi</div><div class="v" id="pc_change">—</div></div>
             </div>
           </div>
 
-          <!-- WiFi -->
-          <div class="qr-pane" id="qr_pane_wifi">
-            <div class="grid">
-              <div class="field"><label for="qr_wifi_ssid">Tên mạng (SSID)</label><input id="qr_wifi_ssid" type="text" placeholder="MyWiFi"></div>
-              <div class="field"><label for="qr_wifi_pass">Mật khẩu</label><input id="qr_wifi_pass" type="text" placeholder="••••••••"></div>
-              <div class="field"><label for="qr_wifi_enc">Bảo mật</label>
-                <select id="qr_wifi_enc">
-                  <option value="WPA" selected>WPA / WPA2 / WPA3</option>
-                  <option value="WEP">WEP</option>
-                  <option value="nopass">Không mật khẩu</option>
-                </select>
+          <div class="card">
+            <h2>Percentage Difference</h2>
+            <p class="sub">|V₁−V₂| / ((V₁+V₂)/2).</p>
+            <div class="grid-2">
+              <div class="field"><label for="pd_a">Giá trị 1</label><input id="pd_a" type="number" step="any" value="10"></div>
+              <div class="field"><label for="pd_b">Giá trị 2</label><input id="pd_b" type="number" step="any" value="12"></div>
+            </div>
+            <div class="results">
+              <div class="chip"><div class="k">Chênh lệch</div><div class="v blue" id="pd_out">—</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BMI (2-column split) ============ -->
+    <section class="view" id="bmi">
+      <div class="bento-2-wide">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>BMI Calculator</h2>
+              <p class="sub" style="margin-bottom:0">Chỉ số khối cơ thể — Metric &amp; US.</p>
+            </div>
+            <div class="subtabs" style="margin-bottom:0">
+              <button class="subtab active" data-sub="bmi_metric">Metric (cm/kg)</button>
+              <button class="subtab" data-sub="bmi_us">US (ft·in/lb)</button>
+            </div>
+          </div>
+
+          <div class="subview active" id="bmi_metric" style="margin-top:14px">
+            <div class="grid-2">
+              <div class="field"><label for="bmi_cm">Chiều cao (cm)</label><input id="bmi_cm" type="number" step="any" value="170"></div>
+              <div class="field"><label for="bmi_kg">Cân nặng (kg)</label><input id="bmi_kg" type="number" step="any" value="65"></div>
+            </div>
+          </div>
+          <div class="subview" id="bmi_us" style="margin-top:14px">
+            <div class="grid-3">
+              <div class="field"><label for="bmi_ft">Chiều cao (ft)</label><input id="bmi_ft" type="number" step="any" value="5"></div>
+              <div class="field"><label for="bmi_in">(in)</label><input id="bmi_in" type="number" step="any" value="7"></div>
+              <div class="field"><label for="bmi_lb">Cân nặng (lb)</label><input id="bmi_lb" type="number" step="any" value="143"></div>
+            </div>
+          </div>
+
+          <div class="results results-3">
+            <div class="chip"><div class="k">BMI</div><div class="v blue" id="bmi_val">—</div></div>
+            <div class="chip"><div class="k">Phân loại</div><div class="v" id="bmi_cat">—</div></div>
+            <div class="chip"><div class="k">Khỏe mạnh</div><div class="v pos" id="bmi_range" style="font-size:15px">—</div></div>
+          </div>
+          <div id="bmi_scale" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>Bảng phân loại WHO</h2>
+          <p class="sub">Ngưỡng chuẩn cho người trưởng thành (BMI = kg / m²).</p>
+          <div class="table-wrap" style="margin-top:0">
+            <table>
+              <thead><tr><th>Phân loại</th><th>Ngưỡng BMI</th></tr></thead>
+              <tbody>
+                <tr><td>Gầy độ III</td><td>&lt; 16.0</td></tr>
+                <tr><td>Gầy độ II</td><td>16.0 – 16.9</td></tr>
+                <tr><td>Gầy độ I</td><td>17.0 – 18.4</td></tr>
+                <tr><td class="td-pos">Bình thường</td><td class="td-pos">18.5 – 24.9</td></tr>
+                <tr><td>Thừa cân</td><td>25.0 – 29.9</td></tr>
+                <tr><td>Béo phì độ I</td><td>30.0 – 34.9</td></tr>
+                <tr><td>Béo phì độ II</td><td>35.0 – 39.9</td></tr>
+                <tr><td class="td-neg">Béo phì độ III</td><td class="td-neg">≥ 40.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ÂM LỊCH (2-column bento: Calendar+Converter | 12 Zodiac Hours) ============ -->
+    <section class="view active" id="amlich">
+      <div class="al-layout">
+        <div class="stack-cards">
+          <div class="card">
+            <h2>Lịch âm theo tháng</h2>
+            <p class="sub">Số lớn = dương lịch · số nhỏ = âm lịch (mùng 1 hiện tháng âm).</p>
+            <div id="al_cal"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2>Đổi Âm Dương &amp; Can Chi</h2>
+                <p class="sub" style="margin-bottom:0">Nhập ngày dương lịch (múi giờ VN +7).</p>
+              </div>
+              <div class="al-date-bar">
+                <input id="al_date" class="compact-inp" type="text" placeholder="dd/mm/yyyy" inputmode="numeric" maxlength="10" aria-label="Ngày dương lịch">
+                <button class="cbtn" id="al_today">Hôm nay</button>
               </div>
             </div>
-            <label class="df-opt" style="margin-top:12px"><input type="checkbox" id="qr_wifi_hidden"> Mạng ẩn (Hidden SSID)</label>
-          </div>
-
-          <!-- Email -->
-          <div class="qr-pane" id="qr_pane_email">
-            <div class="grid">
-              <div class="field"><label for="qr_email_to">Người nhận</label><input id="qr_email_to" type="email" placeholder="hello@example.com"></div>
-              <div class="field"><label for="qr_email_sub">Tiêu đề</label><input id="qr_email_sub" type="text" placeholder="Chủ đề email"></div>
-            </div>
-            <div class="field" style="margin-top:12px">
-              <label for="qr_email_body">Nội dung</label>
-              <textarea id="qr_email_body" class="df-textarea" style="min-height:80px;font-family:inherit" placeholder="Nội dung email..."></textarea>
+            <div class="results al-chips">
+              <div class="chip"><div class="k">Âm lịch</div><div class="v blue" id="al_lunar" style="font-size:16px">—</div></div>
+              <div class="chip"><div class="k">Năm</div><div class="v" id="al_year" style="font-size:15px">—</div></div>
+              <div class="chip"><div class="k">Tháng</div><div class="v" id="al_month" style="font-size:15px">—</div></div>
+              <div class="chip"><div class="k">Ngày</div><div class="v" id="al_day" style="font-size:15px">—</div></div>
+              <div class="chip"><div class="k">Tiết khí</div><div class="v" id="al_tiet" style="font-size:15px">—</div></div>
             </div>
           </div>
-
-          <!-- Phone -->
-          <div class="qr-pane" id="qr_pane_phone">
-            <div class="field">
-              <label for="qr_phone">Số điện thoại</label>
-              <input id="qr_phone" type="tel" placeholder="+84901234567">
-            </div>
-          </div>
-
-          <!-- SMS -->
-          <div class="qr-pane" id="qr_pane_sms">
-            <div class="grid">
-              <div class="field"><label for="qr_sms_phone">Số điện thoại</label><input id="qr_sms_phone" type="tel" placeholder="+84901234567"></div>
-              <div class="field"><label for="qr_sms_msg">Tin nhắn</label><input id="qr_sms_msg" type="text" placeholder="Nội dung tin nhắn..."></div>
-            </div>
-          </div>
-
-          <!-- vCard -->
-          <div class="qr-pane" id="qr_pane_vcard">
-            <div class="grid">
-              <div class="field"><label for="qr_vc_name">Họ và tên</label><input id="qr_vc_name" type="text" placeholder="Nguyễn Văn A"></div>
-              <div class="field"><label for="qr_vc_phone">Số điện thoại</label><input id="qr_vc_phone" type="tel" placeholder="+84901234567"></div>
-              <div class="field"><label for="qr_vc_email">Email</label><input id="qr_vc_email" type="email" placeholder="a@example.com"></div>
-              <div class="field"><label for="qr_vc_org">Công ty / Tổ chức</label><input id="qr_vc_org" type="text" placeholder="MyTools"></div>
-              <div class="field"><label for="qr_vc_url">Website</label><input id="qr_vc_url" type="url" placeholder="https://example.com"></div>
-            </div>
-          </div>
-
-          <div class="qr-meta" id="qr_meta"></div>
         </div>
 
+        <div class="card al-hours-card">
+          <div class="card-head">
+            <div>
+              <h2>Giờ 12 con giáp</h2>
+              <p class="sub" style="margin-bottom:0">Dòng xanh = giờ hiện tại.</p>
+            </div>
+            <select id="al_tz" class="compact-sel" aria-label="Múi giờ">
+              <option value="7" selected>UTC+7 (VN)</option>
+              <option value="8">UTC+8</option>
+              <option value="9">UTC+9</option>
+              <option value="0">UTC+0</option>
+              <option value="-5">UTC−5</option>
+              <option value="-8">UTC−8</option>
+            </select>
+          </div>
+          <div class="table-wrap" style="max-height:none;margin-top:12px"><table id="al_hours"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TEXT COUNTER (2-column split: Editor | Live Stats) ============ -->
+    <section class="view" id="counter">
+      <div class="tc-layout">
         <div class="card">
-          <h2>Tùy chỉnh giao diện (Customizer)</h2>
-          <p class="sub">Đổi màu sắc, gradient, kiểu chấm, góc định vị, chèn logo và khung kêu gọi quét.</p>
+          <h2>Text Counter + Case Converter</h2>
+          <p class="sub">Nhập hoặc dán văn bản để đếm trực tiếp và chuyển đổi định dạng chữ.</p>
+          <textarea id="tc_text" class="tc-textarea" placeholder="Nhập hoặc dán văn bản..."></textarea>
+          <div class="case-btns">
+            <button class="cbtn" data-case="upper">UPPER CASE</button>
+            <button class="cbtn" data-case="lower">lower case</button>
+            <button class="cbtn" data-case="sentence">Sentence case</button>
+            <button class="cbtn" data-case="title">Title Case</button>
+            <button class="cbtn" data-case="alt">aLtErNaTiNg</button>
+            <button class="cbtn" data-case="inverse">InVeRsE</button>
+            <button class="cbtn" data-case="clear" style="margin-left:auto">✕ Xóa</button>
+          </div>
+        </div>
 
-          <div class="qr-section-lbl">Bảng màu nhanh</div>
-          <div class="qr-presets" id="qr_presets"></div>
+        <div class="card tc-stats-card">
+          <h2>Thống kê trực tiếp</h2>
+          <div class="tc-stats-grid">
+            <div class="chip"><div class="k">Ký tự</div><div class="v blue" id="tc_chars">0</div></div>
+            <div class="chip"><div class="k">Không dấu cách</div><div class="v" id="tc_nospace">0</div></div>
+            <div class="chip"><div class="k">Từ</div><div class="v" id="tc_words">0</div></div>
+            <div class="chip"><div class="k">Câu</div><div class="v" id="tc_sentences">0</div></div>
+            <div class="chip"><div class="k">Đoạn</div><div class="v" id="tc_paras">0</div></div>
+            <div class="chip"><div class="k">Dòng</div><div class="v" id="tc_lines">0</div></div>
+            <div class="chip span-2"><div class="k">Thời gian đọc (~200 wpm)</div><div class="v pos" id="tc_read" style="font-size:18px">0s</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="qr-section-lbl">Màu sắc &amp; Gradient</div>
-          <div class="df-seg" style="margin-bottom:14px">
-            <button type="button" class="df-seg-btn qr-fill-btn active" data-fill="solid">Đơn sắc</button>
-            <button type="button" class="df-seg-btn qr-fill-btn" data-fill="linear">Linear Gradient</button>
-            <button type="button" class="df-seg-btn qr-fill-btn" data-fill="radial">Radial Gradient</button>
+    <!-- ============ DIFF TEXT ============ -->
+    <section class="view" id="diff">
+      <div class="card">
+        <div class="df-inputs">
+          <div class="field">
+            <label for="df_left">Văn bản gốc (Original)</label>
+            <textarea id="df_left" class="df-textarea" spellcheck="false" placeholder="Nhập hoặc dán văn bản gốc..."></textarea>
           </div>
-          <div class="grid">
-            <div class="field">
-              <label for="qr_fg1">Màu chính (Foreground)</label>
-              <div class="qr-color-row"><input id="qr_fg1" type="color" value="#0f172a"><input id="qr_fg1_hex" type="text" value="#0f172a" maxlength="7"></div>
-            </div>
-            <div class="field" id="qr_fg2_wrap" style="display:none">
-              <label for="qr_fg2">Màu thứ 2 (Gradient)</label>
-              <div class="qr-color-row"><input id="qr_fg2" type="color" value="#2563eb"><input id="qr_fg2_hex" type="text" value="#2563eb" maxlength="7"></div>
-            </div>
-            <div class="field">
-              <label for="qr_bg">Màu nền (Background)</label>
-              <div class="qr-color-row"><input id="qr_bg" type="color" value="#ffffff"><input id="qr_bg_hex" type="text" value="#ffffff" maxlength="7"></div>
-            </div>
+          <div class="field">
+            <label for="df_right">Văn bản mới (Modified)</label>
+            <textarea id="df_right" class="df-textarea" spellcheck="false" placeholder="Nhập hoặc dán văn bản mới..."></textarea>
           </div>
-          <div class="field" id="qr_angle_wrap" style="display:none;margin-top:12px">
-            <label for="qr_grad_angle">Góc gradient: <b id="qr_angle_val">45°</b></label>
-            <input id="qr_grad_angle" type="range" min="0" max="360" value="45">
+        </div>
+        <div class="df-toolbar">
+          <div class="df-seg" role="group" aria-label="Chế độ hiển thị">
+            <button type="button" class="df-seg-btn active" data-dfmode="split">Song song</button>
+            <button type="button" class="df-seg-btn" data-dfmode="unified">Gộp dòng</button>
           </div>
-          <div class="df-opts" style="margin-top:12px">
-            <label class="df-opt"><input type="checkbox" id="qr_transparent"> Nền trong suốt</label>
-            <label class="df-opt"><input type="checkbox" id="qr_eye_custom"> Màu riêng cho góc định vị</label>
+          <div class="df-opts">
+            <label class="df-opt"><input type="checkbox" id="df_icase"> Bỏ qua hoa/thường</label>
+            <label class="df-opt"><input type="checkbox" id="df_iws"> Bỏ qua khoảng trắng</label>
+            <label class="df-opt"><input type="checkbox" id="df_onlydiff"> Chỉ dòng khác</label>
           </div>
-          <div class="field" id="qr_eye_color_wrap" style="display:none;margin-top:12px;max-width:240px">
-            <label for="qr_eye_color">Màu góc định vị (Eye)</label>
-            <div class="qr-color-row"><input id="qr_eye_color" type="color" value="#2563eb"><input id="qr_eye_color_hex" type="text" value="#2563eb" maxlength="7"></div>
+          <div class="df-actions">
+            <button type="button" class="cbtn" id="df_swap">⇄ Đổi chỗ</button>
+            <button type="button" class="cbtn" id="df_sample">Mẫu thử</button>
+            <button type="button" class="cbtn" id="df_clear">✕ Xóa</button>
           </div>
+        </div>
+      </div>
 
-          <div class="qr-section-lbl">Hình dạng chấm &amp; góc định vị</div>
-          <div class="grid">
+      <div class="card">
+        <div class="card-head" style="margin-bottom:10px">
+          <h2>Kết quả so sánh</h2>
+          <div class="df-pills">
+            <span class="pill pos">+ Thêm: <b id="df_add">0</b></span>
+            <span class="pill neg">− Xóa: <b id="df_del">0</b></span>
+            <span class="pill warn">~ Sửa: <b id="df_mod">0</b></span>
+            <span class="pill blue">= Giống: <b id="df_same">0</b></span>
+            <span class="pill">Tương đồng: <b id="df_sim">—</b></span>
+          </div>
+        </div>
+        <div class="df-banner" id="df_banner"></div>
+        <div class="df-output" id="df_out"></div>
+      </div>
+    </section>
+
+    <!-- ============ WEIGHT CONVERTER (Subtabbed Single / Batch + 3-col group layout) ============ -->
+    <section class="view" id="weight">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2>Chuyển đổi khối lượng</h2>
+            <p class="sub" style="margin-bottom:0">16 đơn vị: Hệ mét, Hệ Anh/Mỹ, Kim loại quý (Troy) &amp; Vàng Việt Nam.</p>
+          </div>
+          <div class="subtabs" style="margin-bottom:0">
+            <button type="button" class="subtab active" data-sub="wt_single">Quy đổi nhanh</button>
+            <button type="button" class="subtab" data-sub="wt_batch">Hàng loạt (Batch)</button>
+          </div>
+        </div>
+
+        <div class="subview active" id="wt_single" style="margin-top:14px">
+          <div class="wt-input-row">
             <div class="field">
-              <label for="qr_dot_style">Kiểu chấm dữ liệu</label>
-              <select id="qr_dot_style">
-                <option value="square" selected>Vuông (Square)</option>
-                <option value="rounded">Bo góc (Rounded)</option>
-                <option value="dots">Tròn (Dots)</option>
+              <label for="wt_val">Giá trị</label>
+              <input id="wt_val" type="number" step="any" value="75" placeholder="Nhập số...">
+            </div>
+            <div class="field">
+              <label for="wt_unit">Đơn vị nguồn</label>
+              <select id="wt_unit">
+                <optgroup label="Hệ mét (Metric)">
+                  <option value="kg" selected>Kilogram (kg)</option>
+                  <option value="g">Gram (g)</option>
+                  <option value="mg">Milligram (mg)</option>
+                  <option value="t">Tấn mét (t)</option>
+                </optgroup>
+                <optgroup label="Hệ Anh / Mỹ (Imperial)">
+                  <option value="lb">Pound (lb)</option>
+                  <option value="oz">Ounce (oz)</option>
+                  <option value="st">Stone (st)</option>
+                  <option value="short_ton">Tấn ngắn Mỹ (2,000 lb)</option>
+                  <option value="long_ton">Tấn dài Anh (2,240 lb)</option>
+                </optgroup>
+                <optgroup label="Kim loại quý &amp; Vàng">
+                  <option value="ozt">Troy Ounce (oz t)</option>
+                  <option value="lbt">Troy Pound (lb t)</option>
+                  <option value="dwt">Pennyweight (dwt)</option>
+                  <option value="ct">Carat (ct)</option>
+                  <option value="gr">Grain (gr)</option>
+                  <option value="luong">Lượng / Cây vàng (37.5 g)</option>
+                  <option value="chi">Chỉ vàng (3.75 g)</option>
+                </optgroup>
               </select>
             </div>
-            <div class="field">
-              <label for="qr_eye_frame">Khung góc (Eye Frame)</label>
-              <select id="qr_eye_frame">
-                <option value="square" selected>Vuông</option>
-                <option value="rounded">Bo góc</option>
-                <option value="dot">Tròn</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="qr_eye_ball">Tâm góc (Eye Ball)</label>
-              <select id="qr_eye_ball">
-                <option value="square" selected>Vuông</option>
-                <option value="rounded">Bo góc</option>
-                <option value="dot">Tròn</option>
-              </select>
+            <div class="field wt-swap-wrap">
+              <label>&nbsp;</label>
+              <button type="button" class="cbtn" id="wt_swap" title="Đổi sang đơn vị vừa dùng">⇄ Đổi sang lb</button>
             </div>
           </div>
 
-          <div class="qr-section-lbl">Chèn Logo ở giữa</div>
-          <div class="qr-logo-bar">
-            <label class="cbtn qr-upload-btn" for="qr_logo_file">📷 Chọn ảnh Logo</label>
-            <input id="qr_logo_file" type="file" accept="image/*" style="display:none">
-            <button type="button" class="cbtn" id="qr_logo_clear" style="display:none">✕ Xóa logo</button>
-            <span class="qr-logo-name" id="qr_logo_name">Chưa chọn logo</span>
-          </div>
-          <div class="grid" id="qr_logo_opts" style="display:none;margin-top:12px">
-            <div class="field">
-              <label for="qr_logo_size">Kích thước logo: <b id="qr_logo_size_val">22%</b></label>
-              <input id="qr_logo_size" type="range" min="12" max="34" value="22">
+          <div class="wt-toolbar">
+            <div class="df-seg" role="group" aria-label="Số chữ số thập phân">
+              <button type="button" class="df-seg-btn wt-dec-btn active" data-dec="full">Đầy đủ</button>
+              <button type="button" class="df-seg-btn wt-dec-btn" data-dec="2">2 số lẻ</button>
+              <button type="button" class="df-seg-btn wt-dec-btn" data-dec="4">4 số lẻ</button>
+              <button type="button" class="df-seg-btn wt-dec-btn" data-dec="6">6 số lẻ</button>
             </div>
-            <div class="field" style="justify-content:flex-end">
-              <label class="df-opt"><input type="checkbox" id="qr_logo_bg" checked> Nền trắng sau logo</label>
+            <label class="df-opt"><input type="checkbox" id="wt_formula"> Hiện công thức</label>
+            <div class="df-actions">
+              <button type="button" class="cbtn" id="wt_csv">⬇ Tải CSV</button>
+              <button type="button" class="cbtn" id="wt_clear">✕ Xóa</button>
             </div>
           </div>
 
-          <div class="qr-section-lbl">Khung chữ (Caption Frame)</div>
-          <label class="df-opt"><input type="checkbox" id="qr_frame_on"> Thêm khung chữ kêu gọi quét</label>
-          <div class="grid" id="qr_frame_opts" style="display:none;margin-top:12px">
-            <div class="field"><label for="qr_frame_text">Nội dung khung</label><input id="qr_frame_text" type="text" value="QUÉT TÔI" maxlength="32"></div>
+          <div class="wt-compare" id="wt_compare"></div>
+        </div>
+
+        <div class="subview" id="wt_batch" style="margin-top:14px">
+          <div class="grid-2" style="margin-bottom:12px">
+            <div class="field"><label for="wt_b_from">Từ đơn vị</label><select id="wt_b_from"></select></div>
+            <div class="field"><label for="wt_b_to">Sang đơn vị</label><select id="wt_b_to"></select></div>
+          </div>
+          <div class="df-inputs">
             <div class="field">
-              <label for="qr_frame_bg">Màu khung</label>
-              <div class="qr-color-row"><input id="qr_frame_bg" type="color" value="#0f172a"><input id="qr_frame_bg_hex" type="text" value="#0f172a" maxlength="7"></div>
+              <label for="wt_b_in">Danh sách đầu vào (mỗi dòng 1 số)</label>
+              <textarea id="wt_b_in" class="df-textarea" style="min-height:150px" placeholder="Ví dụ:&#10;10&#10;25.5&#10;75&#10;100"></textarea>
             </div>
             <div class="field">
-              <label for="qr_frame_color">Màu chữ</label>
-              <div class="qr-color-row"><input id="qr_frame_color" type="color" value="#ffffff"><input id="qr_frame_color_hex" type="text" value="#ffffff" maxlength="7"></div>
+              <label for="wt_b_out">Kết quả quy đổi</label>
+              <textarea id="wt_b_out" class="df-textarea" style="min-height:150px" readonly placeholder="Kết quả sẽ hiện ở đây..."></textarea>
             </div>
           </div>
-
-          <div class="qr-section-lbl">Cài đặt kỹ thuật</div>
-          <div class="grid">
-            <div class="field">
-              <label for="qr_ecc">Mức sửa lỗi (ECC)</label>
-              <select id="qr_ecc">
-                <option value="L">L — Thấp (~7%)</option>
-                <option value="M" selected>M — Trung bình (~15%)</option>
-                <option value="Q">Q — Cao (~25%)</option>
-                <option value="H">H — Rất cao (~30%, nên dùng khi có Logo)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="qr_size">Kích thước xuất (px)</label>
-              <select id="qr_size">
-                <option value="256">256 × 256 px</option>
-                <option value="384">384 × 384 px</option>
-                <option value="512" selected>512 × 512 px</option>
-                <option value="1000">1000 × 1000 px</option>
-                <option value="2000">2000 × 2000 px</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="qr_margin">Viền trắng (Quiet Zone): <b id="qr_margin_val">4</b></label>
-              <input id="qr_margin" type="range" min="1" max="8" value="4">
+          <div class="df-toolbar">
+            <div class="df-actions" style="margin-left:0">
+              <button type="button" class="cbtn" id="wt_b_copy">📋 Copy kết quả</button>
+              <button type="button" class="cbtn" id="wt_b_csv">⬇ Tải CSV hàng loạt</button>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="qr-right">
-        <div class="card qr-preview-card">
-          <h2>Xem trước mã QR</h2>
-          <div class="qr-stage">
-            <canvas id="qr_canvas" width="512" height="512"></canvas>
+      <div id="wt_results" class="wt-results-grid"></div>
+    </section>
+
+    <!-- ============ QR CODE GENERATOR & CUSTOMIZER (Compact Tabbed Studio) ============ -->
+    <section class="view" id="qr">
+      <div class="qr-layout">
+        <div class="qr-left">
+          <div class="card">
+            <div class="card-head" style="margin-bottom:10px">
+              <h2>1. Nội dung mã QR</h2>
+              <div class="qr-meta" id="qr_meta"></div>
+            </div>
+            <div class="qr-type-tabs" role="tablist">
+              <button type="button" class="qr-type-btn active" data-qtype="url">🔗 URL</button>
+              <button type="button" class="qr-type-btn" data-qtype="text">📝 Text</button>
+              <button type="button" class="qr-type-btn" data-qtype="wifi">📶 WiFi</button>
+              <button type="button" class="qr-type-btn" data-qtype="email">✉️ Email</button>
+              <button type="button" class="qr-type-btn" data-qtype="phone">📞 Phone</button>
+              <button type="button" class="qr-type-btn" data-qtype="sms">💬 SMS</button>
+              <button type="button" class="qr-type-btn" data-qtype="vcard">👤 vCard</button>
+            </div>
+
+            <div class="qr-pane active" id="qr_pane_url">
+              <div class="field"><input id="qr_url" type="url" value="https://example.com" placeholder="https://example.com" aria-label="URL"></div>
+            </div>
+
+            <div class="qr-pane" id="qr_pane_text">
+              <div class="field"><textarea id="qr_text" class="df-textarea" style="min-height:92px;font-family:inherit" placeholder="Nhập văn bản bất kỳ (hỗ trợ tiếng Việt UTF-8)..."></textarea></div>
+            </div>
+
+            <div class="qr-pane" id="qr_pane_wifi">
+              <div class="grid-3">
+                <div class="field"><label for="qr_wifi_ssid">Tên mạng (SSID)</label><input id="qr_wifi_ssid" type="text" placeholder="MyWiFi"></div>
+                <div class="field"><label for="qr_wifi_pass">Mật khẩu</label><input id="qr_wifi_pass" type="text" placeholder="••••••••"></div>
+                <div class="field"><label for="qr_wifi_enc">Bảo mật</label>
+                  <select id="qr_wifi_enc">
+                    <option value="WPA" selected>WPA/WPA2/WPA3</option>
+                    <option value="WEP">WEP</option>
+                    <option value="nopass">Không mật khẩu</option>
+                  </select>
+                </div>
+              </div>
+              <label class="df-opt" style="margin-top:10px"><input type="checkbox" id="qr_wifi_hidden"> Mạng ẩn (Hidden SSID)</label>
+            </div>
+
+            <div class="qr-pane" id="qr_pane_email">
+              <div class="grid-2">
+                <div class="field"><label for="qr_email_to">Người nhận</label><input id="qr_email_to" type="email" placeholder="hello@example.com"></div>
+                <div class="field"><label for="qr_email_sub">Tiêu đề</label><input id="qr_email_sub" type="text" placeholder="Chủ đề email"></div>
+              </div>
+              <div class="field" style="margin-top:10px"><label for="qr_email_body">Nội dung</label><textarea id="qr_email_body" class="df-textarea" style="min-height:68px;font-family:inherit" placeholder="Nội dung email..."></textarea></div>
+            </div>
+
+            <div class="qr-pane" id="qr_pane_phone">
+              <div class="field"><input id="qr_phone" type="tel" placeholder="+84901234567" aria-label="Số điện thoại"></div>
+            </div>
+
+            <div class="qr-pane" id="qr_pane_sms">
+              <div class="grid-2">
+                <div class="field"><label for="qr_sms_phone">Số điện thoại</label><input id="qr_sms_phone" type="tel" placeholder="+84901234567"></div>
+                <div class="field"><label for="qr_sms_msg">Tin nhắn</label><input id="qr_sms_msg" type="text" placeholder="Nội dung tin nhắn..."></div>
+              </div>
+            </div>
+
+            <div class="qr-pane" id="qr_pane_vcard">
+              <div class="grid-3">
+                <div class="field"><label for="qr_vc_name">Họ và tên</label><input id="qr_vc_name" type="text" placeholder="Nguyễn Văn A"></div>
+                <div class="field"><label for="qr_vc_phone">Điện thoại</label><input id="qr_vc_phone" type="tel" placeholder="+84901234567"></div>
+                <div class="field"><label for="qr_vc_email">Email</label><input id="qr_vc_email" type="email" placeholder="a@example.com"></div>
+                <div class="field"><label for="qr_vc_org">Công ty</label><input id="qr_vc_org" type="text" placeholder="MyTools"></div>
+                <div class="field span-2"><label for="qr_vc_url">Website</label><input id="qr_vc_url" type="url" placeholder="https://example.com"></div>
+              </div>
+            </div>
           </div>
-          <div class="df-banner" id="qr_warn"></div>
-          <div class="qr-export-btns">
-            <button type="button" class="btn" id="qr_dl_png" style="margin-top:0">⬇ Tải PNG</button>
-            <button type="button" class="btn green" id="qr_dl_svg" style="margin-top:0">⬇ Tải SVG</button>
-            <button type="button" class="cbtn" id="qr_copy_img">📋 Copy ảnh</button>
-            <button type="button" class="cbtn" id="qr_reset">↺ Đặt lại</button>
+
+          <div class="card">
+            <div class="card-head" style="margin-bottom:12px">
+              <h2>2. Tùy chỉnh giao diện</h2>
+              <div class="qr-ctabs" role="tablist">
+                <button type="button" class="qr-ctab active" data-qpanel="qr_cp_color">🎨 Màu sắc</button>
+                <button type="button" class="qr-ctab" data-qpanel="qr_cp_shape">◆ Hình dạng</button>
+                <button type="button" class="qr-ctab" data-qpanel="qr_cp_logo">🖼 Logo &amp; Khung</button>
+                <button type="button" class="qr-ctab" data-qpanel="qr_cp_tech">⚙ Kỹ thuật</button>
+              </div>
+            </div>
+
+            <!-- Panel: Color -->
+            <div class="qr-cpanel active" id="qr_cp_color">
+              <div class="qr-presets" id="qr_presets" style="margin-bottom:12px"></div>
+              <div class="df-seg" style="margin-bottom:12px">
+                <button type="button" class="df-seg-btn qr-fill-btn active" data-fill="solid">Đơn sắc</button>
+                <button type="button" class="df-seg-btn qr-fill-btn" data-fill="linear">Linear Gradient</button>
+                <button type="button" class="df-seg-btn qr-fill-btn" data-fill="radial">Radial Gradient</button>
+              </div>
+              <div class="grid-3">
+                <div class="field">
+                  <label for="qr_fg1">Màu chính</label>
+                  <div class="qr-color-row"><input id="qr_fg1" type="color" value="#0f172a"><input id="qr_fg1_hex" type="text" value="#0f172a" maxlength="7"></div>
+                </div>
+                <div class="field" id="qr_fg2_wrap" style="display:none">
+                  <label for="qr_fg2">Màu thứ 2</label>
+                  <div class="qr-color-row"><input id="qr_fg2" type="color" value="#2563eb"><input id="qr_fg2_hex" type="text" value="#2563eb" maxlength="7"></div>
+                </div>
+                <div class="field">
+                  <label for="qr_bg">Màu nền</label>
+                  <div class="qr-color-row"><input id="qr_bg" type="color" value="#ffffff"><input id="qr_bg_hex" type="text" value="#ffffff" maxlength="7"></div>
+                </div>
+              </div>
+              <div class="field" id="qr_angle_wrap" style="display:none;margin-top:10px">
+                <label for="qr_grad_angle">Góc gradient: <b id="qr_angle_val">45°</b></label>
+                <input id="qr_grad_angle" type="range" min="0" max="360" value="45">
+              </div>
+              <div class="df-opts" style="margin-top:10px">
+                <label class="df-opt"><input type="checkbox" id="qr_transparent"> Nền trong suốt</label>
+                <label class="df-opt"><input type="checkbox" id="qr_eye_custom"> Màu riêng cho góc định vị</label>
+              </div>
+              <div class="field" id="qr_eye_color_wrap" style="display:none;margin-top:10px;max-width:220px">
+                <label for="qr_eye_color">Màu góc định vị (Eye)</label>
+                <div class="qr-color-row"><input id="qr_eye_color" type="color" value="#2563eb"><input id="qr_eye_color_hex" type="text" value="#2563eb" maxlength="7"></div>
+              </div>
+            </div>
+
+            <!-- Panel: Shape -->
+            <div class="qr-cpanel" id="qr_cp_shape">
+              <div class="grid-3">
+                <div class="field">
+                  <label for="qr_dot_style">Kiểu chấm dữ liệu</label>
+                  <select id="qr_dot_style">
+                    <option value="square" selected>Vuông (Square)</option>
+                    <option value="rounded">Bo góc (Rounded)</option>
+                    <option value="dots">Tròn (Dots)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="qr_eye_frame">Khung góc (Eye Frame)</label>
+                  <select id="qr_eye_frame">
+                    <option value="square" selected>Vuông</option>
+                    <option value="rounded">Bo góc</option>
+                    <option value="dot">Tròn</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="qr_eye_ball">Tâm góc (Eye Ball)</label>
+                  <select id="qr_eye_ball">
+                    <option value="square" selected>Vuông</option>
+                    <option value="rounded">Bo góc</option>
+                    <option value="dot">Tròn</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel: Logo & Frame -->
+            <div class="qr-cpanel" id="qr_cp_logo">
+              <div class="qr-logo-bar">
+                <label class="cbtn qr-upload-btn" for="qr_logo_file">📷 Chọn ảnh Logo</label>
+                <input id="qr_logo_file" type="file" accept="image/*" style="display:none">
+                <button type="button" class="cbtn" id="qr_logo_clear" style="display:none">✕ Xóa logo</button>
+                <span class="qr-logo-name" id="qr_logo_name">Chưa chọn logo</span>
+              </div>
+              <div class="grid-2" id="qr_logo_opts" style="display:none;margin-top:10px">
+                <div class="field">
+                  <label for="qr_logo_size">Kích thước logo: <b id="qr_logo_size_val">22%</b></label>
+                  <input id="qr_logo_size" type="range" min="12" max="34" value="22">
+                </div>
+                <div class="field" style="justify-content:flex-end">
+                  <label class="df-opt"><input type="checkbox" id="qr_logo_bg" checked> Nền trắng sau logo</label>
+                </div>
+              </div>
+
+              <div class="qr-divider"></div>
+              <label class="df-opt"><input type="checkbox" id="qr_frame_on"> Thêm khung chữ kêu gọi quét</label>
+              <div class="grid-3" id="qr_frame_opts" style="display:none;margin-top:10px">
+                <div class="field"><label for="qr_frame_text">Nội dung khung</label><input id="qr_frame_text" type="text" value="QUÉT TÔI" maxlength="32"></div>
+                <div class="field">
+                  <label for="qr_frame_bg">Màu khung</label>
+                  <div class="qr-color-row"><input id="qr_frame_bg" type="color" value="#0f172a"><input id="qr_frame_bg_hex" type="text" value="#0f172a" maxlength="7"></div>
+                </div>
+                <div class="field">
+                  <label for="qr_frame_color">Màu chữ</label>
+                  <div class="qr-color-row"><input id="qr_frame_color" type="color" value="#ffffff"><input id="qr_frame_color_hex" type="text" value="#ffffff" maxlength="7"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel: Tech -->
+            <div class="qr-cpanel" id="qr_cp_tech">
+              <div class="grid-3">
+                <div class="field">
+                  <label for="qr_ecc">Mức sửa lỗi (ECC)</label>
+                  <select id="qr_ecc">
+                    <option value="L">L — Thấp (~7%)</option>
+                    <option value="M" selected>M — Trung bình (~15%)</option>
+                    <option value="Q">Q — Cao (~25%)</option>
+                    <option value="H">H — Rất cao (~30%)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="qr_size">Kích thước xuất</label>
+                  <select id="qr_size">
+                    <option value="256">256 × 256 px</option>
+                    <option value="384">384 × 384 px</option>
+                    <option value="512" selected>512 × 512 px</option>
+                    <option value="1000">1000 × 1000 px</option>
+                    <option value="2000">2000 × 2000 px</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="qr_margin">Viền trắng: <b id="qr_margin_val">4</b></label>
+                  <input id="qr_margin" type="range" min="1" max="8" value="4">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="qr-right">
+          <div class="card qr-preview-card">
+            <h2>Xem trước &amp; Xuất file</h2>
+            <div class="qr-stage">
+              <canvas id="qr_canvas" width="512" height="512"></canvas>
+            </div>
+            <div class="df-banner" id="qr_warn"></div>
+            <div class="qr-export-btns">
+              <button type="button" class="btn" id="qr_dl_png" style="margin-top:0">⬇ Tải PNG</button>
+              <button type="button" class="btn green" id="qr_dl_svg" style="margin-top:0">⬇ Tải SVG</button>
+              <button type="button" class="cbtn" id="qr_copy_img">📋 Copy ảnh</button>
+              <button type="button" class="cbtn" id="qr_reset">↺ Đặt lại</button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer>MyTools · Âm Lịch · Lãi Kép · Trading Calculator · Percentage · BMI · Text Counter · Diff Text · Weight Converter · QR Code</footer>
+    <footer>MyTools v2.0 · 9 công cụ thuần client-side</footer>
   </main>
 </div>
 

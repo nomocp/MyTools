@@ -2,6 +2,23 @@
 
 Định dạng theo [Keep a Changelog]. Ngày: YYYY-MM-DD.
 
+## [2.0.0] — 2026-12-13
+### Changed — Redesign toàn bộ giao diện (Compact Bento Workspace)
+- **Sidebar khoa học & gọn hơn (`224px`):**
+  - Phân nhóm 9 công cụ thành 4 danh mục rõ ràng: *Tài chính & Trading*, *Tiện ích & Đổi đơn vị*, *Văn bản*, *Tạo mã*.
+  - Thêm ô **Tìm công cụ nhanh** (hỗ trợ phím tắt `/`, `Enter` chọn nhanh, `Esc` xóa).
+  - Thêm nút **thu gọn sidebar** thành thanh icon `62px` (lưu trạng thái vào `localStorage`) để mở rộng tối đa không gian làm việc.
+- **Tối ưu không gian đa cột (Bento Layout) trên màn hình rộng:**
+  - **Âm Lịch:** 2 cột (Lịch tháng + Đổi ngày bên trái | Bảng 12 giờ con giáp bên phải) — hiển thị trọn vẹn trong 1 khung hình.
+  - **Trading Calculator:** 3 thẻ đặt song song ngang nhau (Commission | Profit Win Rate | Min Win Rate).
+  - **Lãi Kép:** 2 cột (Thiết lập + Thống kê bên trái | Bảng chi tiết cao tối đa bên phải).
+  - **Percentage & BMI:** 2 cột cân đối (BMI bổ sung bảng phân loại WHO bên cạnh).
+  - **Text Counter:** 2 cột (Khung soạn thảo bên trái | Thống kê trực tiếp bên phải).
+  - **Diff Text:** Gộp 5 chỉ số thống kê thành pill gọn trên header kết quả để tăng diện tích xem diff.
+  - **Weight Converter:** Tách *Quy đổi nhanh* / *Hàng loạt (Batch)* bằng subtab; 3 nhóm đơn vị (Metric | Imperial | Kim loại quý & Vàng) đặt song song 3 cột.
+  - **QR Code:** Chia Customizer thành 4 subtab gọn (*Màu sắc*, *Hình dạng*, *Logo & Khung*, *Kỹ thuật*) đặt cạnh khung xem trước — vừa khít trong 1 màn hình không cần cuộn dài.
+- Giảm khoảng trống thừa, chuẩn hóa mật độ hiển thị gọn gàng trên desktop và giữ nguyên responsive mượt trên tablet/mobile (375px).
+
 ## [1.6.0] — 2026-12-13
 ### Added
 - **Weight Converter** (tab mới): chuyển đổi 16 đơn vị khối lượng (Hệ mét, Hệ Anh/Mỹ kèm tách `st + lb`, Kim loại quý Troy & Vàng VN Lượng/Chỉ).
