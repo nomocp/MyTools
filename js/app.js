@@ -10,7 +10,8 @@ const TOOLMETA = {
   percent: ['%', 'Percentage', 'Phần trăm cơ bản, thay đổi & chênh lệch'],
   bmi: ['⚖️', 'BMI', 'Chỉ số khối cơ thể & phân loại sức khỏe'],
   amlich: ['🌙', 'Âm Lịch', 'Đổi âm–dương, can chi & giờ 12 con giáp'],
-  counter: ['🔤', 'Text Counter', 'Đếm ký tự / từ và đổi kiểu chữ']
+  counter: ['🔤', 'Text Counter', 'Đếm ký tự / từ và đổi kiểu chữ'],
+  diff: ['🔀', 'Diff Text', 'So sánh khác biệt giữa 2 đoạn văn bản theo dòng & từ']
 };
 function updateTopbar(v) {
   const m = TOOLMETA[v]; if (!m) return;
@@ -425,6 +426,7 @@ function toTitle(s) { return s.replace(/\b\w/g, c => c.toUpperCase()); }
 function toSentence(s) { return s.toLowerCase().replace(/(^\s*\w|[.!?…]\s*\w)/g, c => c.toUpperCase()); }
 document.querySelectorAll('.cbtn').forEach(b => b.addEventListener('click', () => {
   const t = tcText.value, mode = b.dataset.case;
+  if (!mode) return;
   if (mode === 'upper') tcText.value = t.toUpperCase();
   else if (mode === 'lower') tcText.value = t.toLowerCase();
   else if (mode === 'sentence') tcText.value = toSentence(t);
@@ -435,3 +437,354 @@ document.querySelectorAll('.cbtn').forEach(b => b.addEventListener('click', () =
   countText();
 }));
 countText();
+
+// ---------- Diff Text ----------
+function escHtml(s) {
+  return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function splitDiffLines(s) {
+  if (s === '') return [];
+  return s.replace(/\r\n?/g, '\n').split('\n');
+}
+
+function normDiffStr(s, icase, iws) {
+  if (iws) s = s.trim().replace(/\s+/g, ' ');
+  if (icase) s = s.toLowerCase();
+  return s;
+}
+
+function myersDiff(a, b, eq, maxD = 1500) {
+  let p = 0;
+  const maxP = Math.min(a.length, b.length);
+  while (p < maxP && eq(a[p], b[p])) p++;
+
+  let s = 0;
+  const maxS = Math.min(a.length - p, b.length - p);
+  while (s < maxS && eq(a[a.length - 1 - s], b[b.length - 1 - s])) s++;
+
+  const prefix = [];
+  for (let i = 0; i < p; i++) prefix.push({ type: 'eq', aIdx: i, bIdx: i });
+  const suffix = [];
+  for (let i = 0; i < s; i++) suffix.push({ type: 'eq', aIdx: a.length - s + i, bIdx: b.length - s + i });
+
+  const n = a.length - p - s;
+  const m = b.length - p - s;
+  if (n === 0 && m === 0) return { ops: prefix.concat(suffix), truncated: false };
+  if (n === 0) {
+    const mid = [];
+    for (let j = 0; j < m; j++) mid.push({ type: 'add', bIdx: p + j });
+    return { ops: prefix.concat(mid, suffix), truncated: false };
+  }
+  if (m === 0) {
+    const mid = [];
+    for (let i = 0; i < n; i++) mid.push({ type: 'del', aIdx: p + i });
+    return { ops: prefix.concat(mid, suffix), truncated: false };
+  }
+
+  const limit = Math.min(n + m, maxD);
+  const v = new Map([[1, 0]]);
+  const trace = [];
+  let foundD = -1;
+
+  for (let d = 0; d <= limit; d++) {
+    trace.push(new Map(v));
+    for (let k = -d; k <= d; k += 2) {
+      const down = k === -d || (k !== d && (v.get(k - 1) ?? -Infinity) < (v.get(k + 1) ?? -Infinity));
+      let x = down ? v.get(k + 1) : v.get(k - 1) + 1;
+      let y = x - k;
+      while (x < n && y < m && eq(a[p + x], b[p + y])) {
+        x++;
+        y++;
+      }
+      v.set(k, x);
+      if (x >= n && y >= m) {
+        foundD = d;
+        break;
+      }
+    }
+    if (foundD !== -1) break;
+  }
+
+  if (foundD === -1) {
+    const mid = [];
+    for (let i = 0; i < n; i++) mid.push({ type: 'del', aIdx: p + i });
+    for (let j = 0; j < m; j++) mid.push({ type: 'add', bIdx: p + j });
+    return { ops: prefix.concat(mid, suffix), truncated: true };
+  }
+
+  const mid = [];
+  let x = n, y = m;
+  for (let d = foundD; d > 0; d--) {
+    const prevV = trace[d];
+    const k = x - y;
+    const down = k === -d || (k !== d && (prevV.get(k - 1) ?? -Infinity) < (prevV.get(k + 1) ?? -Infinity));
+    const prevK = down ? k + 1 : k - 1;
+    const prevX = prevV.get(prevK);
+    const prevY = prevX - prevK;
+    while (x > prevX && y > prevY) {
+      mid.push({ type: 'eq', aIdx: p + x - 1, bIdx: p + y - 1 });
+      x--;
+      y--;
+    }
+    if (down) mid.push({ type: 'add', bIdx: p + prevY });
+    else mid.push({ type: 'del', aIdx: p + prevX });
+    x = prevX;
+    y = prevY;
+  }
+  while (x > 0 && y > 0) {
+    mid.push({ type: 'eq', aIdx: p + x - 1, bIdx: p + y - 1 });
+    x--;
+    y--;
+  }
+  mid.reverse();
+  return { ops: prefix.concat(mid, suffix), truncated: false };
+}
+
+function tokenizeInline(s) {
+  return s.match(/\s+|[\p{L}\p{N}_]+|[^\s\p{L}\p{N}_]+/gu) || [];
+}
+
+function highlightPair(oldStr, newStr, icase, iws) {
+  const ta = tokenizeInline(oldStr);
+  const tb = tokenizeInline(newStr);
+  if (ta.length + tb.length > 600) return [escHtml(oldStr), escHtml(newStr)];
+
+  const eq = (x, y) => normDiffStr(x, icase, iws) === normDiffStr(y, icase, iws);
+  const { ops, truncated } = myersDiff(ta, tb, eq, 300);
+  if (truncated) return [escHtml(oldStr), escHtml(newStr)];
+
+  let leftHtml = '', rightHtml = '';
+  let delBuf = '', addBuf = '';
+  const flushDel = () => { if (delBuf) { leftHtml += `<mark class="df-hl-del">${escHtml(delBuf)}</mark>`; delBuf = ''; } };
+  const flushAdd = () => { if (addBuf) { rightHtml += `<mark class="df-hl-add">${escHtml(addBuf)}</mark>`; addBuf = ''; } };
+
+  for (const op of ops) {
+    if (op.type === 'eq') {
+      flushDel(); flushAdd();
+      leftHtml += escHtml(ta[op.aIdx]);
+      rightHtml += escHtml(tb[op.bIdx]);
+    } else if (op.type === 'del') {
+      delBuf += ta[op.aIdx];
+    } else {
+      addBuf += tb[op.bIdx];
+    }
+  }
+  flushDel(); flushAdd();
+  return [leftHtml, rightHtml];
+}
+
+function buildDiffRows(ops, linesA, linesB, icase, iws) {
+  const rows = [];
+  let added = 0, deleted = 0, modified = 0, same = 0;
+
+  for (let i = 0; i < ops.length; ) {
+    if (ops[i].type === 'eq') {
+      const op = ops[i];
+      rows.push({ kind: 'eq', aNo: op.aIdx + 1, bNo: op.bIdx + 1, aHtml: escHtml(linesA[op.aIdx]), bHtml: escHtml(linesB[op.bIdx]) });
+      same++;
+      i++;
+      continue;
+    }
+    const dels = [], adds = [];
+    while (i < ops.length && ops[i].type !== 'eq') {
+      if (ops[i].type === 'del') dels.push(ops[i].aIdx);
+      else adds.push(ops[i].bIdx);
+      i++;
+    }
+    const pairs = Math.min(dels.length, adds.length);
+    for (let k = 0; k < pairs; k++) {
+      const aIdx = dels[k], bIdx = adds[k];
+      const [aHtml, bHtml] = highlightPair(linesA[aIdx], linesB[bIdx], icase, iws);
+      rows.push({ kind: 'mod', aNo: aIdx + 1, bNo: bIdx + 1, aHtml, bHtml });
+      modified++;
+    }
+    for (let k = pairs; k < dels.length; k++) {
+      const aIdx = dels[k];
+      rows.push({ kind: 'del', aNo: aIdx + 1, bNo: null, aHtml: escHtml(linesA[aIdx]), bHtml: '' });
+      deleted++;
+    }
+    for (let k = pairs; k < adds.length; k++) {
+      const bIdx = adds[k];
+      rows.push({ kind: 'add', aNo: null, bNo: bIdx + 1, aHtml: '', bHtml: escHtml(linesB[bIdx]) });
+      added++;
+    }
+  }
+
+  const maxLines = Math.max(linesA.length, linesB.length);
+  const similarity = maxLines === 0 ? 100 : Math.round((same / maxLines) * 1000) / 10;
+  return { rows, stats: { added, deleted, modified, same, similarity } };
+}
+
+function collapseEqualRows(rows) {
+  const out = [];
+  let eqCount = 0;
+  const flushSkip = () => {
+    if (eqCount > 0) {
+      out.push({ kind: 'skip', count: eqCount });
+      eqCount = 0;
+    }
+  };
+  for (const r of rows) {
+    if (r.kind === 'eq') {
+      eqCount++;
+    } else {
+      flushSkip();
+      out.push(r);
+    }
+  }
+  flushSkip();
+  return out;
+}
+
+function renderSplitTable(rows) {
+  let html = '<table class="df-table split"><colgroup><col style="width:44px"><col style="width:22px"><col><col style="width:44px"><col style="width:22px"><col></colgroup><tbody>';
+  for (const r of rows) {
+    if (r.kind === 'skip') {
+      html += `<tr class="is-skip"><td colspan="6">⋯ ${r.count} dòng giống nhau ⋯</td></tr>`;
+      continue;
+    }
+    const lCls = r.kind === 'del' || r.kind === 'mod' ? 'is-del' : r.kind === 'add' ? 'is-empty' : '';
+    const rCls = r.kind === 'add' || r.kind === 'mod' ? 'is-add' : r.kind === 'del' ? 'is-empty' : '';
+    const lSign = (r.kind === 'del' || r.kind === 'mod') ? '−' : '';
+    const rSign = (r.kind === 'add' || r.kind === 'mod') ? '+' : '';
+    const lNo = r.aNo ?? '';
+    const rNo = r.bNo ?? '';
+    const lCode = r.aHtml === '' && r.aNo !== null ? '&nbsp;' : r.aHtml;
+    const rCode = r.bHtml === '' && r.bNo !== null ? '&nbsp;' : r.bHtml;
+    html += `<tr>
+      <td class="df-ln ${lCls}">${lNo}</td><td class="df-sign ${lCls}">${lSign}</td><td class="df-code df-mid ${lCls}">${lCode}</td>
+      <td class="df-ln ${rCls}">${rNo}</td><td class="df-sign ${rCls}">${rSign}</td><td class="df-code ${rCls}">${rCode}</td>
+    </tr>`;
+  }
+  return html + '</tbody></table>';
+}
+
+function renderUnifiedTable(rows) {
+  let html = '<table class="df-table unified"><colgroup><col style="width:44px"><col style="width:44px"><col style="width:22px"><col></colgroup><tbody>';
+  for (const r of rows) {
+    if (r.kind === 'skip') {
+      html += `<tr class="is-skip"><td colspan="4">⋯ ${r.count} dòng giống nhau ⋯</td></tr>`;
+      continue;
+    }
+    if (r.kind === 'eq') {
+      const code = r.aHtml === '' ? '&nbsp;' : r.aHtml;
+      html += `<tr><td class="df-ln">${r.aNo}</td><td class="df-ln">${r.bNo}</td><td class="df-sign"></td><td class="df-code">${code}</td></tr>`;
+    } else if (r.kind === 'del' || r.kind === 'mod') {
+      const lCode = r.aHtml === '' ? '&nbsp;' : r.aHtml;
+      html += `<tr class="is-del"><td class="df-ln">${r.aNo}</td><td class="df-ln"></td><td class="df-sign">−</td><td class="df-code">${lCode}</td></tr>`;
+      if (r.kind === 'mod') {
+        const rCode = r.bHtml === '' ? '&nbsp;' : r.bHtml;
+        html += `<tr class="is-add"><td class="df-ln"></td><td class="df-ln">${r.bNo}</td><td class="df-sign">+</td><td class="df-code">${rCode}</td></tr>`;
+      }
+    } else {
+      const rCode = r.bHtml === '' ? '&nbsp;' : r.bHtml;
+      html += `<tr class="is-add"><td class="df-ln"></td><td class="df-ln">${r.bNo}</td><td class="df-sign">+</td><td class="df-code">${rCode}</td></tr>`;
+    }
+  }
+  return html + '</tbody></table>';
+}
+
+let dfMode = 'split';
+let dfTimer = null;
+
+function renderDiff() {
+  const leftEl = $('df_left'), rightEl = $('df_right');
+  const outEl = $('df_out'), bannerEl = $('df_banner');
+  if (!leftEl || !rightEl || !outEl) return;
+
+  const textA = leftEl.value;
+  const textB = rightEl.value;
+
+  if (textA === '' && textB === '') {
+    $('df_add').textContent = '0';
+    $('df_del').textContent = '0';
+    $('df_mod').textContent = '0';
+    $('df_same').textContent = '0';
+    $('df_sim').textContent = '—';
+    bannerEl.className = 'df-banner';
+    bannerEl.textContent = '';
+    outEl.innerHTML = '<div class="df-empty-state">Nhập hoặc dán văn bản vào 2 ô phía trên (hoặc bấm <b>Mẫu thử</b>) để xem kết quả so sánh.</div>';
+    return;
+  }
+
+  const icase = $('df_icase').checked;
+  const iws = $('df_iws').checked;
+  const onlyDiff = $('df_onlydiff').checked;
+
+  const linesA = splitDiffLines(textA);
+  const linesB = splitDiffLines(textB);
+  const normA = linesA.map(l => normDiffStr(l, icase, iws));
+  const normB = linesB.map(l => normDiffStr(l, icase, iws));
+
+  const { ops, truncated } = myersDiff(normA, normB, (x, y) => x === y);
+  const { rows, stats } = buildDiffRows(ops, linesA, linesB, icase, iws);
+
+  $('df_add').textContent = commas(stats.added);
+  $('df_del').textContent = commas(stats.deleted);
+  $('df_mod').textContent = commas(stats.modified);
+  $('df_same').textContent = commas(stats.same);
+  $('df_sim').textContent = stats.similarity + '%';
+
+  const identical = stats.added === 0 && stats.deleted === 0 && stats.modified === 0;
+  if (identical) {
+    bannerEl.className = 'df-banner same';
+    bannerEl.textContent = '✓ Hai văn bản giống nhau hoàn toàn.';
+  } else if (truncated) {
+    bannerEl.className = 'df-banner warn';
+    bannerEl.textContent = '⚠ Văn bản quá lớn hoặc khác biệt quá nhiều — đang dùng chế độ rút gọn để giữ trình duyệt mượt.';
+  } else {
+    bannerEl.className = 'df-banner';
+    bannerEl.textContent = '';
+  }
+
+  const viewRows = onlyDiff ? collapseEqualRows(rows) : rows;
+  outEl.innerHTML = dfMode === 'split' ? renderSplitTable(viewRows) : renderUnifiedTable(viewRows);
+}
+
+function scheduleDiff() {
+  clearTimeout(dfTimer);
+  dfTimer = setTimeout(renderDiff, 120);
+}
+
+['df_left', 'df_right'].forEach(id => $(id).addEventListener('input', scheduleDiff));
+['df_icase', 'df_iws', 'df_onlydiff'].forEach(id => $(id).addEventListener('change', renderDiff));
+document.querySelectorAll('.df-seg-btn').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.df-seg-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  dfMode = btn.dataset.dfmode;
+  renderDiff();
+}));
+$('df_swap').addEventListener('click', () => {
+  const l = $('df_left').value;
+  $('df_left').value = $('df_right').value;
+  $('df_right').value = l;
+  renderDiff();
+});
+$('df_sample').addEventListener('click', () => {
+  $('df_left').value = [
+    '# Cấu hình giao dịch MyTools',
+    'symbol = XAUUSD',
+    'lot_size = 0.21',
+    'commission = 4.50',
+    'risk_reward = 1:3',
+    'note = Giữ kỷ luật quản lý vốn mỗi ngày',
+    'debug_mode = true'
+  ].join('\n');
+  $('df_right').value = [
+    '# Cấu hình giao dịch MyTools',
+    'symbol = XAUUSD',
+    'lot_size = 0.25',
+    'commission = 4.50',
+    'risk_reward = 1:5',
+    'note = Giữ vững kỷ luật quản lý vốn và ghi nhật ký',
+    'timezone = UTC+7'
+  ].join('\n');
+  renderDiff();
+});
+$('df_clear').addEventListener('click', () => {
+  $('df_left').value = '';
+  $('df_right').value = '';
+  renderDiff();
+});
+renderDiff();

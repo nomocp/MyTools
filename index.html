@@ -28,6 +28,7 @@
       <button class="tab" data-view="percent"><span class="ic">%</span> Percentage</button>
       <button class="tab" data-view="bmi"><span class="ic">⚖️</span> BMI</button>
       <button class="tab" data-view="counter"><span class="ic">🔤</span> Text Counter</button>
+      <button class="tab" data-view="diff"><span class="ic">🔀</span> Diff Text</button>
       <a class="tab docs-link" href="docs.html"><span class="ic">📖</span> Tài liệu</a>
     </nav>
   </aside>
@@ -297,7 +298,54 @@
     </div>
   </section>
 
-  <footer>MyTools · Âm Lịch · Lãi Kép · Trading Calculator · Percentage · BMI · Text Counter</footer>
+  <!-- ============ DIFF TEXT ============ -->
+  <section class="view" id="diff">
+    <div class="card">
+      <h2>So sánh văn bản</h2>
+      <p class="sub">Dán 2 đoạn văn bản để xem khác biệt từng dòng và tô sáng từng từ thay đổi.</p>
+      <div class="df-inputs">
+        <div class="field">
+          <label for="df_left">Văn bản gốc (Original)</label>
+          <textarea id="df_left" class="df-textarea" spellcheck="false" placeholder="Nhập hoặc dán văn bản gốc..."></textarea>
+        </div>
+        <div class="field">
+          <label for="df_right">Văn bản mới (Modified)</label>
+          <textarea id="df_right" class="df-textarea" spellcheck="false" placeholder="Nhập hoặc dán văn bản mới..."></textarea>
+        </div>
+      </div>
+      <div class="df-toolbar">
+        <div class="df-seg" role="group" aria-label="Chế độ hiển thị">
+          <button type="button" class="df-seg-btn active" data-dfmode="split">Song song</button>
+          <button type="button" class="df-seg-btn" data-dfmode="unified">Gộp dòng</button>
+        </div>
+        <div class="df-opts">
+          <label class="df-opt"><input type="checkbox" id="df_icase"> Bỏ qua hoa/thường</label>
+          <label class="df-opt"><input type="checkbox" id="df_iws"> Bỏ qua khoảng trắng</label>
+          <label class="df-opt"><input type="checkbox" id="df_onlydiff"> Chỉ dòng khác</label>
+        </div>
+        <div class="df-actions">
+          <button type="button" class="cbtn" id="df_swap">⇄ Đổi chỗ</button>
+          <button type="button" class="cbtn" id="df_sample">Mẫu thử</button>
+          <button type="button" class="cbtn" id="df_clear">✕ Xóa</button>
+        </div>
+      </div>
+      <div class="results df-stats" style="grid-template-columns:repeat(auto-fit,minmax(125px,1fr))">
+        <div class="chip"><div class="k">Thêm</div><div class="v pos" id="df_add">0</div></div>
+        <div class="chip"><div class="k">Xóa</div><div class="v neg" id="df_del">0</div></div>
+        <div class="chip"><div class="k">Sửa</div><div class="v warn" id="df_mod">0</div></div>
+        <div class="chip"><div class="k">Giống nhau</div><div class="v blue" id="df_same">0</div></div>
+        <div class="chip"><div class="k">Tương đồng</div><div class="v" id="df_sim">—</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Kết quả so sánh</h2>
+      <div class="df-banner" id="df_banner"></div>
+      <div class="df-output" id="df_out"></div>
+    </div>
+  </section>
+
+  <footer>MyTools · Âm Lịch · Lãi Kép · Trading Calculator · Percentage · BMI · Text Counter · Diff Text</footer>
   </main>
 </div>
 

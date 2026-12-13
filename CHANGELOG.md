@@ -2,6 +2,15 @@
 
 Định dạng theo [Keep a Changelog]. Ngày: YYYY-MM-DD.
 
+## [1.5.0] — 2026-12-13
+### Added
+- **Diff Text** (tab mới): so sánh 2 đoạn văn bản thuần client-side bằng thuật toán Myers diff.
+  - Hai chế độ hiển thị: **Song song** (Split) và **Gộp dòng** (Unified).
+  - Tô sáng inline từng từ thay đổi (Unicode-safe cho tiếng Việt có dấu) và escape HTML an toàn.
+  - Tùy chọn: **Bỏ qua hoa/thường**, **Bỏ qua khoảng trắng**, **Chỉ dòng khác** (thu gọn dòng giống nhau).
+  - Thao tác nhanh: **⇄ Đổi chỗ**, **Mẫu thử**, **✕ Xóa** và thống kê Thêm / Xóa / Sửa / Giống nhau / Tương đồng (%).
+- Cập nhật `HDSD.md` và `docs.html`.
+
 ## [1.4.0] — 2026-07-04
 ### Changed — Responsive mobile/tablet
 - Nav bọc trong `<nav class="navlist">`.

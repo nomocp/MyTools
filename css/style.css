@@ -177,6 +177,7 @@ body {
 .chip .v.pos { color: var(--accent-2); }
 .chip .v.neg { color: var(--danger); }
 .chip .v.blue { color: var(--accent); }
+.chip .v.warn { color: var(--warn); }
 
 /* percentage inline lines */
 .pc-line {
@@ -256,6 +257,95 @@ tbody tr:hover { background: rgba(47,129,247,.08); }
 .stats .row span:first-child { color: var(--muted); }
 .stats .row span:last-child { font-weight: 700; }
 
+/* Diff Text */
+.df-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.df-textarea {
+  width: 100%; min-height: 180px;
+  background: var(--bg); border: 1px solid var(--border-strong); color: var(--text);
+  border-radius: var(--radius-sm); padding: 12px 14px;
+  font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+  font-size: 14px; line-height: 1.55; resize: vertical; outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.df-textarea:hover { border-color: var(--accent); }
+.df-textarea:focus { border-color: var(--accent); box-shadow: var(--ring); }
+
+.df-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: var(--s4); }
+.df-seg { display: inline-flex; gap: 4px; background: var(--bg); padding: 4px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+.df-seg-btn {
+  min-height: 38px; padding: 0 var(--s4); background: transparent; border: none;
+  color: var(--muted); border-radius: 7px; cursor: pointer;
+  font-size: 13.5px; font-weight: 600; transition: .15s;
+}
+.df-seg-btn:hover { color: var(--text); }
+.df-seg-btn.active { background: var(--accent); color: var(--accent-ink); }
+
+.df-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.df-opt {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 12px;
+  border-radius: var(--radius-sm); background: var(--bg); border: 1px solid var(--border);
+  color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; user-select: none;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.df-opt input { accent-color: var(--accent); width: 15px; height: 15px; cursor: pointer; }
+.df-opt:hover { border-color: var(--accent); color: var(--text); }
+.df-opt:has(input:checked) { border-color: var(--accent); color: var(--text); background: rgba(76,157,255,.08); }
+.df-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+
+.df-banner {
+  margin-bottom: var(--s3); padding: 10px 14px; border-radius: var(--radius-sm);
+  font-size: 13.5px; font-weight: 600; border: 1px solid var(--border);
+}
+.df-banner:empty { display: none; }
+.df-banner.same { background: rgba(74,194,107,.12); border-color: rgba(74,194,107,.45); color: var(--accent-2); }
+.df-banner.warn { background: rgba(227,169,44,.12); border-color: rgba(227,169,44,.45); color: var(--warn); }
+
+.df-output {
+  border: 1px solid var(--border); border-radius: 10px; background: var(--bg);
+  max-height: 560px; overflow: auto; scrollbar-color: var(--border-strong) var(--bg);
+  font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+  font-size: 13.5px; line-height: 1.6;
+}
+.df-output::-webkit-scrollbar-track { background: var(--bg); border-radius: 999px; }
+.df-empty-state { padding: 32px 16px; text-align: center; color: var(--muted); font-family: inherit; font-size: 14px; }
+
+table.df-table { width: 100%; border-collapse: collapse; font-size: inherit; }
+table.df-table.split { table-layout: fixed; }
+table.df-table td {
+  padding: 2px 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.035);
+  vertical-align: top;
+}
+table.df-table tbody tr:nth-child(even) { background: transparent; }
+table.df-table tbody tr:hover { background: rgba(76,157,255,.05); }
+table.df-table td.df-ln {
+  width: 44px; text-align: right; color: var(--muted); user-select: none;
+  font-variant-numeric: tabular-nums; opacity: .75; padding: 2px 6px;
+}
+table.df-table td.df-sign {
+  width: 22px; text-align: center; user-select: none; font-weight: 700; padding: 2px 4px;
+}
+table.df-table td.df-code { white-space: pre-wrap; word-break: break-word; text-align: left; }
+table.df-table.split td.df-mid { border-right: 1px solid var(--border); }
+
+table.df-table td.is-add, table.df-table tr.is-add td { background: rgba(74,194,107,.13); }
+table.df-table td.is-add.df-ln, table.df-table td.is-add.df-sign,
+table.df-table tr.is-add td.df-ln, table.df-table tr.is-add td.df-sign {
+  background: rgba(74,194,107,.20); color: var(--accent-2); opacity: 1;
+}
+table.df-table td.is-del, table.df-table tr.is-del td { background: rgba(255,107,98,.14); }
+table.df-table td.is-del.df-ln, table.df-table td.is-del.df-sign,
+table.df-table tr.is-del td.df-ln, table.df-table tr.is-del td.df-sign {
+  background: rgba(255,107,98,.20); color: var(--danger); opacity: 1;
+}
+table.df-table td.is-empty { background: rgba(255,255,255,.025); }
+table.df-table tr.is-skip td {
+  background: var(--panel-2); color: var(--muted); text-align: center;
+  font-size: 12px; padding: 5px 10px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+
+mark.df-hl-add { background: rgba(74,194,107,.42); color: #fff; border-radius: 3px; padding: 0 1px; }
+mark.df-hl-del { background: rgba(255,107,98,.44); color: #fff; border-radius: 3px; padding: 0 1px; }
+
 footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 30px; }
 
 /* ============================================================
@@ -306,6 +396,10 @@ footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 3
   .tb-desc { font-size: 13px; }
   .card { padding: var(--s4); }
   .card .sub { margin-bottom: var(--s4); }
+  .df-inputs { grid-template-columns: 1fr; }
+  .df-actions { margin-left: 0; width: 100%; }
+  .df-output { font-size: 12.5px; }
+  table.df-table.split { min-width: 600px; }
 }
 
 /* Small phones — tighten calc grids, tables, calendar */
@@ -328,4 +422,7 @@ footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 3
   .subtabs { display: flex; width: 100%; }
   .subtab { flex: 1; text-align: center; }
   .tb-title { font-size: 18px; }
+  .df-seg { display: flex; width: 100%; }
+  .df-seg-btn { flex: 1; text-align: center; }
+  .df-textarea { min-height: 140px; font-size: 16px; }
 }

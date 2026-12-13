@@ -139,6 +139,21 @@ Nút convert: **UPPER**, **lower**, **Sentence case**, **Title Case**, **aLtErNa
 
 ---
 
+## 8. 🔀 Diff Text
+
+So sánh khác biệt giữa 2 đoạn văn bản (thuật toán Myers diff, thuần JS client-side):
+
+- **Chế độ hiển thị**: **Song song** (Split 2 cột kèm số dòng) hoặc **Gộp dòng** (Unified).
+- **Tô sáng từng từ**: Dòng bị sửa được so sánh cấp độ từ/ký hiệu (hỗ trợ tiếng Việt có dấu) và tô sáng `<mark>` phần xóa/thêm.
+- **Tùy chọn**:
+  - **Bỏ qua hoa/thường**: Không phân biệt chữ hoa/thường khi so sánh.
+  - **Bỏ qua khoảng trắng**: Bỏ qua khác biệt khoảng trắng đầu/cuối dòng và khoảng trắng liên tiếp.
+  - **Chỉ dòng khác**: Thu gọn các dòng giống nhau thành `⋯ N dòng giống nhau ⋯`.
+- **Thao tác nhanh**: **⇄ Đổi chỗ** (hoán đổi 2 ô), **Mẫu thử**, **✕ Xóa**.
+- **Thống kê**: Số dòng **Thêm**, **Xóa**, **Sửa**, **Giống nhau** và tỷ lệ **Tương đồng (%)**.
+
+---
+
 ## Ghi chú kỹ thuật
 - `index.html` là **single-file**: HTML + CSS + JS trong 1 file, không cần server, mở trực tiếp.
 - Source gốc lưu trong: `CommissionCalc/`, `Laikep/`, `RR Winrate calc/`.
