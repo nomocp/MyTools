@@ -338,7 +338,7 @@ tbody tr.al-now td:first-child::after { content: ' ●'; color: var(--accent-2);
 /* Diff Text */
 .df-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .df-textarea {
-  width: 100%; min-height: 150px;
+  width: 100%; min-height: 230px;
   background: var(--bg); border: 1px solid var(--border-strong); color: var(--text);
   border-radius: var(--radius-sm); padding: 10px 12px;
   font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
@@ -384,7 +384,7 @@ tbody tr.al-now td:first-child::after { content: ' ●'; color: var(--accent-2);
 
 .df-output {
   border: 1px solid var(--border); border-radius: 9px; background: var(--bg);
-  max-height: 520px; overflow: auto;
+  max-height: 630px; overflow: auto;
   font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
   font-size: 13px; line-height: 1.55;
 }
@@ -396,12 +396,16 @@ table.df-table tbody tr:nth-child(even) { background: transparent; }
 table.df-table tbody tr:hover { background: rgba(76,157,255,.05); }
 table.df-table td.df-ln { width: 42px; text-align: right; color: var(--muted); user-select: none; opacity: .75; padding: 2px 5px; }
 table.df-table td.df-sign { width: 20px; text-align: center; user-select: none; font-weight: 700; padding: 2px 3px; }
-table.df-table td.df-code { white-space: pre-wrap; word-break: break-word; text-align: left; }
+table.df-table td.df-code { white-space: pre-wrap; word-break: break-word; text-align: justify; text-align-last: left; }
 table.df-table.split td.df-mid { border-right: 1px solid var(--border); }
 table.df-table td.is-add, table.df-table tr.is-add td { background: rgba(74,194,107,.13); }
 table.df-table td.is-add.df-ln, table.df-table td.is-add.df-sign, table.df-table tr.is-add td.df-ln, table.df-table tr.is-add td.df-sign { background: rgba(74,194,107,.20); color: var(--accent-2); opacity: 1; }
 table.df-table td.is-del, table.df-table tr.is-del td { background: rgba(255,107,98,.14); }
 table.df-table td.is-del.df-ln, table.df-table td.is-del.df-sign, table.df-table tr.is-del td.df-ln, table.df-table tr.is-del td.df-sign { background: rgba(255,107,98,.20); color: var(--danger); opacity: 1; }
+.df-output.no-line-hl table.df-table td.is-add,
+.df-output.no-line-hl table.df-table tr.is-add td,
+.df-output.no-line-hl table.df-table td.is-del,
+.df-output.no-line-hl table.df-table tr.is-del td { background: transparent; }
 table.df-table td.is-empty { background: rgba(255,255,255,.025); }
 table.df-table tr.is-skip td { background: var(--panel-2); color: var(--muted); text-align: center; font-size: 11.5px; padding: 4px 8px; }
 mark.df-hl-add { background: rgba(74,194,107,.42); color: #fff; border-radius: 3px; padding: 0 1px; }

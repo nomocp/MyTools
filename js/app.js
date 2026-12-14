@@ -607,11 +607,11 @@ function tokenizeInline(s) {
 function highlightPair(oldStr, newStr, icase, iws) {
   const ta = tokenizeInline(oldStr);
   const tb = tokenizeInline(newStr);
-  if (ta.length + tb.length > 600) return [escHtml(oldStr), escHtml(newStr)];
+  if (ta.length + tb.length > 20000) return [escHtml(oldStr), escHtml(newStr)];
 
   const eq = (x, y) => normDiffStr(x, icase, iws) === normDiffStr(y, icase, iws);
-  const { ops, truncated } = myersDiff(ta, tb, eq, 300);
-  if (truncated) return [escHtml(oldStr), escHtml(newStr)];
+  const { ops, truncated } = myersDiff(ta, tb, eq, 1500);
+  if (truncated && !ops.some(op => op.type === 'eq')) return [escHtml(oldStr), escHtml(newStr)];
 
   let leftHtml = '', rightHtml = '';
   let delBuf = '', addBuf = '';
@@ -806,8 +806,15 @@ function scheduleDiff() {
   dfTimer = setTimeout(renderDiff, 120);
 }
 
+function syncDiffLineHl() {
+  const outEl = $('df_out'), cb = $('df_linehl');
+  if (outEl && cb) outEl.classList.toggle('no-line-hl', !cb.checked);
+}
+
 ['df_left', 'df_right'].forEach(id => $(id).addEventListener('input', scheduleDiff));
 ['df_icase', 'df_iws', 'df_onlydiff'].forEach(id => $(id).addEventListener('change', renderDiff));
+$('df_linehl').addEventListener('change', syncDiffLineHl);
+syncDiffLineHl();
 document.querySelectorAll('.df-seg-btn').forEach(btn => btn.addEventListener('click', () => {
   document.querySelectorAll('.df-seg-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
