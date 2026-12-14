@@ -523,6 +523,7 @@ mark.df-hl-del { background: rgba(255,107,98,.44); color: #fff; border-radius: 3
   font-size: 14.5px;
   line-height: 1.7;
   word-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .md-preview > *:first-child { margin-top: 0; }
 .md-preview > *:last-child { margin-bottom: 0; }
@@ -639,12 +640,14 @@ mark.df-hl-del { background: rgba(255,107,98,.44); color: #fff; border-radius: 3
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 14px;
-  overflow-x: auto;
+  max-width: 100%;
+  overflow-x: hidden;
   font-family: "Cascadia Code", Consolas, monospace;
   font-size: 12.5px;
   line-height: 1.55;
   color: #9fd0ff;
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
   word-break: break-word;
   max-height: 560px;
   overflow-y: auto;
