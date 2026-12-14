@@ -177,6 +177,16 @@ Tạo và tùy biến mã QR hoàn toàn trên trình duyệt (chuẩn ISO/IEC 1
 
 ---
 
+## 11. 📝 Markdown Preview
+
+Dán hoặc soạn Markdown ở khung phía trên để xem kết quả định dạng trực tiếp ở khung bên dưới (GFM-compatible, thuần JS client-side):
+
+- **Hỗ trợ cú pháp GFM đầy đủ:** Tiêu đề (`#` – `######`), chữ **đậm**, *nghiêng*, ~~gạch ngang~~, `inline code`, khối code (fenced code block kèm nút Copy nhanh), blockquote, danh sách có/không thứ tự lồng nhau, **Task List** (`- [ ]` / `- [x]`), bảng dữ liệu căn lề cột, liên kết, ảnh và đường kẻ ngang (`---`).
+- **Tùy chọn & Chế độ xem:** Bật/tắt **Xuống dòng tự động**; chuyển nhanh giữa tab **Xem trước** và **Mã HTML** để kiểm tra hoặc lấy mã HTML sạch.
+- **Thao tác nhanh:** **Mẫu thử**, **📋 Copy HTML**, **⬇ Tải .md**, **✕ Xóa** và thống kê số **Từ · Dòng · Ký tự** trực tiếp.
+
+---
+
 ## Ghi chú kỹ thuật
 - `index.html` là **single-file**: HTML + CSS + JS trong 1 file, không cần server, mở trực tiếp.
 - Source gốc lưu trong: `CommissionCalc/`, `Laikep/`, `RR Winrate calc/`.

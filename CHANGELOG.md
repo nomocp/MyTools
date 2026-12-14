@@ -2,6 +2,14 @@
 
 Định dạng theo [Keep a Changelog]. Ngày: YYYY-MM-DD.
 
+## [2.1.0] — 2026-12-14
+### Added
+- **Markdown Preview** (tab mới trong nhóm *Văn bản*): dán hoặc soạn Markdown ở khung trên để xem trước định dạng trực tiếp ở khung bên dưới (100% client-side, không dùng thư viện ngoài).
+  - Hỗ trợ GFM: tiêu đề H1–H6, **đậm**, *nghiêng*, ~~gạch ngang~~, `inline code`, fenced code block (kèm nút **Copy**), blockquote, danh sách lồng nhau, **Task List** (`[ ]` / `[x]`), bảng căn lề cột, liên kết, autolink, ảnh và đường kẻ ngang.
+  - An toàn XSS: escape HTML thô và chặn các URL scheme nguy hiểm (`javascript:`, `vbscript:`, `data:`...).
+  - Thanh công cụ: bật/tắt **Xuống dòng tự động**, **Mẫu thử**, **Copy HTML**, **Tải `.md`**, **Xóa**, đếm **Từ / Dòng / Ký tự**, cùng chế độ chuyển đổi **Xem trước / Mã HTML**.
+- Cập nhật `HDSD.md` và `docs.html`.
+
 ## [2.0.0] — 2026-12-13
 ### Changed — Redesign toàn bộ giao diện (Compact Bento Workspace)
 - **Sidebar khoa học & gọn hơn (`224px`):**

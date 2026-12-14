@@ -45,6 +45,7 @@
         <div class="nav-label">Văn bản</div>
         <button class="tab" data-view="counter" data-kw="text counter case dem tu ky tu chu hoa"><span class="ic">🔤</span><span class="lbl">Text Counter</span></button>
         <button class="tab" data-view="diff" data-kw="diff text so sanh khac biet van ban"><span class="ic">🔀</span><span class="lbl">Diff Text</span></button>
+        <button class="tab" data-view="markdown" data-kw="markdown md preview xem truoc gfm html"><span class="ic">📝</span><span class="lbl">Markdown Preview</span></button>
       </div>
 
       <div class="nav-group">
@@ -420,6 +421,44 @@
       </div>
     </section>
 
+    <!-- ============ MARKDOWN PREVIEW (Editor top + Preview bottom) ============ -->
+    <section class="view" id="markdown">
+      <div class="card">
+        <div class="card-head" style="margin-bottom:10px">
+          <h2>Soạn / Dán Markdown</h2>
+          <div class="df-pills">
+            <span class="pill">Từ: <b id="md_words">0</b></span>
+            <span class="pill">Dòng: <b id="md_lines">0</b></span>
+            <span class="pill blue">Ký tự: <b id="md_chars">0</b></span>
+          </div>
+        </div>
+        <div class="df-toolbar" style="margin-top:0;margin-bottom:10px">
+          <div class="df-opts">
+            <label class="df-opt"><input type="checkbox" id="md_breaks" checked> Xuống dòng tự động</label>
+          </div>
+          <div class="df-actions">
+            <button type="button" class="cbtn" id="md_sample">Mẫu thử</button>
+            <button type="button" class="cbtn" id="md_copy_html">📋 Copy HTML</button>
+            <button type="button" class="cbtn" id="md_download">⬇ Tải .md</button>
+            <button type="button" class="cbtn" id="md_clear">✕ Xóa</button>
+          </div>
+        </div>
+        <textarea id="md_input" class="df-textarea md-textarea" spellcheck="false" placeholder="Dán hoặc nhập đoạn Markdown vào đây..."></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-head" style="margin-bottom:12px">
+          <h2>Xem trước (Preview)</h2>
+          <div class="df-seg" role="group" aria-label="Chế độ xem trước">
+            <button type="button" class="df-seg-btn md-mode-btn active" data-mdmode="preview">Xem trước</button>
+            <button type="button" class="df-seg-btn md-mode-btn" data-mdmode="html">Mã HTML</button>
+          </div>
+        </div>
+        <div class="md-preview" id="md_preview"></div>
+        <pre class="md-html-out" id="md_html_code" style="display:none"></pre>
+      </div>
+    </section>
+
     <!-- ============ WEIGHT CONVERTER (Subtabbed Single / Batch + 3-col group layout) ============ -->
     <section class="view" id="weight">
       <div class="card">
@@ -748,12 +787,13 @@
       </div>
     </section>
 
-    <footer>MyTools v2.0 · 9 công cụ thuần client-side</footer>
+    <footer>MyTools v2.1 · 10 công cụ thuần client-side</footer>
   </main>
 </div>
 
 <script src="js/app.js"></script>
 <script src="js/qr-engine.js"></script>
 <script src="js/tools-extra.js"></script>
+<script src="js/markdown.js"></script>
 </body>
 </html>
